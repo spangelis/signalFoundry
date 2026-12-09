@@ -31,7 +31,7 @@ jobs:
           node-version: 22
       - name: Check that the API key is configured
         env:
-          CLAUDEXIA_API_KEY: \${{ secrets.CLAUDEXIA_API_KEY }}
+          CLAUDEXIA_API_KEY: ${{ secrets.CLAUDEXIA_API_KEY }}
         run: |
           if [ -z "$CLAUDEXIA_API_KEY" ]; then
             echo "::error::Добавь CLAUDEXIA_API_KEY в Settings → Secrets and variables → Actions."
@@ -39,8 +39,8 @@ jobs:
           fi
       - name: Run product and technical review
         env:
-          CLAUDEXIA_API_KEY: \${{ secrets.CLAUDEXIA_API_KEY }}
-          CLAUDEXIA_MODEL: \${{ inputs.model }}
+          CLAUDEXIA_API_KEY: ${{ secrets.CLAUDEXIA_API_KEY }}
+          CLAUDEXIA_MODEL: ${{ inputs.model }}
         run: node scripts/claude-review.mjs
       - name: Save review as a downloadable artifact
         uses: actions/upload-artifact@v4
