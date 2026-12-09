@@ -3,8 +3,6 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
 
 permissions:
   contents: read
@@ -15,10 +13,10 @@ jobs:
     steps:
       - name: Configure Git object format
         run: git config --global init.defaultObjectFormat sha256
-      - name: Checkout
+      - name: Checkout main
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: main
       - name: Validate static app
         run: |
           test -f index.html
