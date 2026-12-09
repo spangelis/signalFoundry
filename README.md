@@ -60,9 +60,10 @@ python -m http.server 4173
 
 ### Форматирование
 
-Установи Node.js 22 или новее. Команды форматирования используют Prettier 3.6.2.
+Установи Node.js 22 или новее. Установи проектные инструменты один раз через npm install. Команды форматирования используют Prettier 3.6.2.
 
 ~~~bash
+npm install
 npm run format
 npm run format:check
 npm run check
