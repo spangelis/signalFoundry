@@ -7,7 +7,7 @@ const API_BASE = (process.env.CLAUDEXIA_BASE_URL || 'https://api.claudexia.tech/
 
 const API_KEY = process.env.CLAUDEXIA_API_KEY;
 const PREFERRED_MODEL = process.env.CLAUDEXIA_MODEL || '';
-const MAX_CONTEXT_CHARS = 42000;
+const MAX_CONTEXT_CHARS = 105000;
 const REQUEST_TIMEOUT_MS = 180000;
 
 const args = new Set(process.argv.slice(2));
@@ -105,13 +105,13 @@ async function loadProjectContext() {
     'docs/vision.md',
     'docs/architecture.md',
     'docs/agents.md',
-    'docs/first-earnings.md',
-    'docs/go-to-market.md',
-    'docs/scoring.md',
     'docs/roadmap.md',
     'docs/ai-providers.md',
-    'docs/engineering-style.md',
     'docs/claude-review-prompt.md',
+    'index.html',
+    'assets/styles.css',
+    'src/app.js',
+    'src/data.js',
   ];
 
   const sections = [];
@@ -197,15 +197,14 @@ const systemPrompt = [
 ].join(' ');
 
 const userPrompt = [
-  'Проведи глубокое продуктовое и архитектурное ревью Signal Foundry.',
-  'Не пересказывай README. Найди слабые места и предложи конкретные улучшения.',
-  'Проверь, не стала ли система слишком широкой.',
-  'Выбери один первый рынок и один конкретный оффер для проверки.',
-  'Объясни, что основателю делать завтра, какой результат получить',
-  'и по каким критериям продолжать или закрывать эксперимент.',
-  'Покажи пример хорошего экрана «Возможность» простыми словами.',
+  'Это консультация до реализации. Не меняй файлы и не пиши код.',
+  'Изучи обновлённый бриф основателя, документацию и текущие исходники интерфейса.',
+  'Сначала оцени продуктовую концепцию и архитектурные риски, затем предложи конкретный UX и модель работы команды.',
+  'Главный результат — не общий обзор, а один сильный готовый промпт для следующей Claude/Codex-сессии.',
+  'В промпте определи первый вертикальный срез, который можно реализовать без переписывания всего проекта.',
+  'Не выдавай предположения за факты, не выдумывай рыночные цифры и не обещай доход.',
   '',
-  '=== ДОКУМЕНТЫ ПРОЕКТА ===',
+  '=== КОНТЕКСТ ПРОЕКТА, БРИФ И ТЕКУЩИЕ ИСХОДНИКИ ===',
   context,
 ].join('\n');
 
