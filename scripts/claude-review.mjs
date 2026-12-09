@@ -1,49 +1,112 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
 
-const BASE = (process.env.CLAUDEXIA_BASE_URL || 'https://api.claudexia.tech/v1').replace(/\/$/, '');
-const KEY = process.env.CLAUDEXIA_API_KEY;
-const DEFAULT_MODEL = process.env.CLAUDEXIA_MODEL || 'claude-opus-5-5';
+const API_BASE = (
+  process.env.CLAUDEXIA_BASE_URL || 'https://api.claudexia.tech/v1'
+).replace(/\/$/, '');
+
+const API_KEY = process.env.CLAUDEXIA_API_KEY;
+const PREFERRED_MODEL = process.env.CLAUDEXIA_MODEL || '';
 const MAX_CONTEXT_CHARS = 42000;
-const timeoutMs = 180000;
+const REQUEST_TIMEOUT_MS = 180000;
 
-if (!KEY) {
-  console.error('Нет CLAUDEXIA_API_KEY. Создай новый ключ в кабинете и задай его через переменную окружения. Не записывай ключ в файлы проекта.');
+const args = new Set(process.argv.slice(2));
+
+if (!API_KEY) {
+  console.error(
+    'Нет CLAUDEXIA_API_KEY. Создай новый ключ и задай его через переменную окружения.',
+  );
   process.exit(1);
 }
 
-async function api(path, options = {}) {
-  const response = await fetch(BASE + path, {
+async function requestApi(path, options = {}) {
+  const response = await fetch(API_BASE + path, {
     ...options,
     headers: {
-      Authorization: `Bearer ${KEY}`,
+      Authorization: 'Bearer ' + API_KEY,
       'Content-Type': 'application/json',
-      ...(options.headers || {})
+      ...(options.headers || {}),
     },
-    signal: AbortSignal.timeout(timeoutMs)
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
+
   const body = await response.text();
-  if (!response.ok) throw new Error(`Claudexia ${path}: HTTP ${response.status}: ${body.slice(0, 1200)}`);
-  try { return body ? JSON.parse(body) : {}; }
-  catch { throw new Error(`Claudexia вернула не JSON на ${path}: ${body.slice(0, 500)}`); }
+
+  if (!response.ok) {
+    throw new Error(
+      'Claudexia ' + path + ': HTTP ' + response.status + ': ' + body.slice(0, 1000),
+    );
+  }
+
+  try {
+    return body ? JSON.parse(body) : {};
+  } catch {
+    throw new Error('Claudexia вернула некорректный JSON: ' + body.slice(0, 300));
+  }
 }
 
-function extractModels(payload) {
-  const rows = Array.isArray(payload) ? payload : payload.data || payload.models || [];
-  return rows.map(x => typeof x === 'string' ? x : x.id || x.name).filter(Boolean);
+function extractModelIds(payload) {
+  const rows = Array.isArray(payload)
+    ? payload
+    : payload.data || payload.models || [];
+
+  return rows
+    .map((item) => (typeof item === 'string' ? item : item.id || item.name))
+    .filter(Boolean);
 }
 
-function chooseClaudeModel(ids, preferred) {
-  if (ids.includes(preferred)) return preferred;
-  const claude = ids.filter(x => /claude/i.test(x));
-  const opus = claude.find(x => /opus/i.test(x));
-  const sonnet = claude.find(x => /sonnet/i.test(x));
-  return opus || sonnet || claude[0] || null;
+function chooseModel(modelIds) {
+  if (PREFERRED_MODEL && modelIds.includes(PREFERRED_MODEL)) {
+    return PREFERRED_MODEL;
+  }
+
+  const claudeModels = modelIds.filter((modelId) => /claude/i.test(modelId));
+
+  return (
+    claudeModels.find((modelId) => /opus/i.test(modelId)) ||
+    claudeModels.find((modelId) => /sonnet/i.test(modelId)) ||
+    claudeModels[0] ||
+    null
+  );
 }
 
-async function loadContext() {
+function findModelDetails(value, modelId) {
+  if (!value || typeof value !== 'object') {
+    return null;
+  }
+
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const match = findModelDetails(item, modelId);
+
+      if (match) {
+        return match;
+      }
+    }
+
+    return null;
+  }
+
+  const identity = value.id || value.model || value.model_id || value.name;
+
+  if (identity === modelId) {
+    return value;
+  }
+
+  for (const child of Object.values(value)) {
+    const match = findModelDetails(child, modelId);
+
+    if (match) {
+      return match;
+    }
+  }
+
+  return null;
+}
+
+async function loadProjectContext() {
   const files = [
     'README.md',
+    'AGENTS.md',
     'docs/vision.md',
     'docs/architecture.md',
     'docs/agents.md',
@@ -52,84 +115,158 @@ async function loadContext() {
     'docs/scoring.md',
     'docs/roadmap.md',
     'docs/ai-providers.md',
-    'docs/claude-review-prompt.md'
+    'docs/engineering-style.md',
+    'docs/claude-review-prompt.md',
   ];
-  const pieces = [];
+
+  const sections = [];
+
   for (const file of files) {
     try {
       const content = await readFile(new URL('../' + file, import.meta.url), 'utf8');
-      pieces.push(`\\n\\n===== ${file} =====\\n${content}`);
+
+      sections.push('\n\n===== ' + file + ' =====\n' + content);
     } catch (error) {
-      console.warn(`Пропускаю ${file}: ${error.message}`);
+      console.warn('Пропускаю ' + file + ': ' + error.message);
     }
   }
-  const combined = pieces.join('');
-  return combined.length > MAX_CONTEXT_CHARS
-    ? combined.slice(0, MAX_CONTEXT_CHARS) + '\\n\\n[КОНТЕКСТ ОБРЕЗАН ПО ЛИМИТУ]'
-    : combined;
+
+  const context = sections.join('');
+
+  if (context.length <= MAX_CONTEXT_CHARS) {
+    return context;
+  }
+
+  return (
+    context.slice(0, MAX_CONTEXT_CHARS) +
+    '\n\n[Контекст сокращён по установленному лимиту.]'
+  );
 }
 
-const [modelsPayload, infoPayload] = await Promise.all([
-  api('/models'),
-  api('/models/info').catch(error => ({ warning: error.message }))
+const [modelsPayload, modelInfoPayload] = await Promise.all([
+  requestApi('/models'),
+  requestApi('/models/info').catch((error) => ({
+    warning: error.message,
+  })),
 ]);
-const modelIds = extractModels(modelsPayload);
-const model = chooseClaudeModel(modelIds, DEFAULT_MODEL);
-if (!model) {
-  console.error('В /models не нашёл Claude-модели. Доступные ID:', modelIds.join(', '));
+
+const modelIds = extractModelIds(modelsPayload);
+const claudeModelIds = modelIds
+  .filter((modelId) => /claude/i.test(modelId))
+  .sort();
+
+if (args.has('--list-models')) {
+  console.log('Доступные Claude-модели:');
+
+  if (claudeModelIds.length === 0) {
+    console.log('Claude-модели не найдены.');
+  } else {
+    console.log(claudeModelIds.map((modelId) => '- ' + modelId).join('\n'));
+  }
+
+  console.log('\nИнформация о моделях и тарифах:');
+  console.log(JSON.stringify(modelInfoPayload, null, 2).slice(0, 12000));
+  process.exit(0);
+}
+
+const modelId = chooseModel(modelIds);
+
+if (!modelId) {
+  console.error('Не нашёл доступную Claude-модель в ответе /models.');
   process.exit(1);
 }
 
-const context = await loadContext();
-const system = [
-  'Ты — независимый продуктово-технический совет Signal Foundry.',
-  'Будь критичен, но конструктивен. Твоя цель — помочь одному начинающему основателю дойти до первого реального платежа, сохраняя низкие расходы.',
-  'Не выдумывай факты, исследования, рыночные цифры или возможности API. Разделяй проверенные сведения, гипотезы и рекомендации.',
-  'Пиши на русском. Объясняй аналитические и предпринимательские термины простыми словами.',
-  'Если данных недостаточно, явно укажи, что именно нужно проверить.'
+const modelDetails = findModelDetails(modelInfoPayload, modelId);
+
+console.log('Выбрана модель: ' + modelId);
+
+if (modelDetails) {
+  console.log('Информация о модели:');
+  console.log(JSON.stringify(modelDetails, null, 2));
+} else {
+  console.log('Подробности модели смотри в ответе /v1/models/info.');
+}
+
+const context = await loadProjectContext();
+
+console.log(
+  'Размер контекста проекта: ' + context.length.toLocaleString('ru-RU') + ' символов.',
+);
+
+if (args.has('--dry-run')) {
+  console.log('Предварительный просмотр завершён. Запрос к модели не отправлялся.');
+  process.exit(0);
+}
+
+const systemPrompt = [
+  'Ты — независимый продуктовый и технический совет Signal Foundry.',
+  'Будь критичным и конструктивным.',
+  'Помоги одному начинающему основателю дойти до первого реального платежа.',
+  'Не выдумывай факты, исследования, рыночные цифры и возможности API.',
+  'Отделяй факты, гипотезы, допущения и рекомендации.',
+  'Пиши по-русски и объясняй сложные термины простыми словами.',
+  'Если данных недостаточно, явно укажи, что именно нужно проверить.',
 ].join(' ');
 
-const user = `Проведи глубокое архитектурно-продуктовое ревью Signal Foundry. Прочитай приложенные материалы и дай структурированный отчёт по требованиям из задания. Не трать место на пересказ README. Сконцентрируйся на слабых местах, конкретных улучшениях интерфейса, понятном пути к первым деньгам, приоритетах ближайших 30 дней и экономной оркестрации моделей.
+const userPrompt = [
+  'Проведи глубокое продуктовое и архитектурное ревью Signal Foundry.',
+  'Не пересказывай README. Найди слабые места и предложи конкретные улучшения.',
+  'Проверь, не стала ли система слишком широкой.',
+  'Выбери один первый рынок и один конкретный оффер для проверки.',
+  'Объясни, что основателю делать завтра, какой результат получить',
+  'и по каким критериям продолжать или закрывать эксперимент.',
+  'Покажи пример хорошего экрана «Возможность» простыми словами.',
+  '',
+  '=== ДОКУМЕНТЫ ПРОЕКТА ===',
+  context,
+].join('\n');
 
-Особенно важно: проверь, не стала ли система слишком широкой; предложи один узкий первый рынок и один конкретный оффер; объясни, что основатель должен сделать завтра, что он должен получить на выходе и как понять, что эксперимент сработал. Приведи пример хорошего экрана Opportunity с простыми словами, действиями и доказательствами.
+console.log('Отправляю один ограниченный запрос на продуктово-техническое ревью.');
 
-=== КОНТЕКСТ ПРОЕКТА ===
-${context}`;
-
-console.log(`Модель: ${model}`);
-console.log(`Найдено моделей: ${modelIds.length}`);
-console.log('Подробности тарифов получены:', !infoPayload.warning);
-
-const result = await api('/chat/completions', {
+const result = await requestApi('/chat/completions', {
   method: 'POST',
   body: JSON.stringify({
-    model,
+    model: modelId,
     temperature: 0.2,
     max_tokens: 12000,
     messages: [
-      { role: 'system', content: system },
-      { role: 'user', content: user }
-    ]
-  })
+      {
+        role: 'system',
+        content: systemPrompt,
+      },
+      {
+        role: 'user',
+        content: userPrompt,
+      },
+    ],
+  }),
 });
 
 const answer = result.choices?.[0]?.message?.content;
+
 if (!answer) {
-  throw new Error('В ответе нет choices[0].message.content. Проверь формат ответа API.');
+  throw new Error(
+    'В ответе нет choices[0].message.content. Проверь формат ответа API.',
+  );
 }
-await mkdir(new URL('../reports/', import.meta.url), { recursive: true });
-const timestamp = new Date().toISOString();
+
+await mkdir(new URL('../reports/', import.meta.url), {
+  recursive: true,
+});
+
 const report = [
   '# Независимое ревью Signal Foundry от Claude',
   '',
-  `- Дата: ${timestamp}`,
-  `- Модель: ${model}`,
-  `- Количество найденных моделей: ${modelIds.length}`,
-  '- Источник контекста: документы проекта из текущей рабочей копии.',
+  '- Дата: ' + new Date().toISOString(),
+  '- Модель: ' + modelId,
+  '- Найдено Claude-моделей: ' + claudeModelIds.length,
   '',
   answer,
-  ''
-].join('\\n');
-const output = new URL('../reports/claude-review.md', import.meta.url);
-await writeFile(output, report, 'utf8');
-console.log(`Готово. Отчёт сохранён в ${output.pathname}`);
+  '',
+].join('\n');
+
+const outputPath = new URL('../reports/claude-review.md', import.meta.url);
+
+await writeFile(outputPath, report, 'utf8');
+
+console.log('Ревью сохранено: ' + outputPath.pathname);
