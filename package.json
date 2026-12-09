@@ -1,14 +1,28 @@
 {
   "name": "signal-foundry",
   "private": true,
-  "version": "0.2.0",
-  "description": "Мастерская поиска идей, проверки спроса и запуска маленьких проектов",
+  "version": "0.3.0",
+  "description": "Signal Foundry — Night City OS demo",
+  "type": "module",
   "scripts": {
-    "format": "prettier --write \"**/*.{html,css,js,mjs,json,md,yml,yaml}\"",
-    "format:check": "prettier --check \"**/*.{html,css,js,mjs,json,md,yml,yaml}\"",
-    "check": "node --check src/app.js && node --check src/data.js && node --check scripts/claude-review.mjs"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write \"**/*.{html,css,js,jsx,mjs,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{html,css,js,jsx,mjs,json,md,yml,yaml}\"",
+    "check": "node --check vite.config.js && node --check scripts/claude-review.mjs && vite build"
+  },
+  "dependencies": {
+    "@mantine/core": "9.9.0",
+    "@mantine/hooks": "9.9.0",
+    "lucide-react": "1.89.0",
+    "motion": "15.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "prettier": "3.6.2"
+    "@vitejs/plugin-react": "6.3.1",
+    "prettier": "3.6.2",
+    "vite": "8.4.2"
   }
 }
