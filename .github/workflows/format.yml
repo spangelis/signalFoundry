@@ -27,8 +27,8 @@ jobs:
       - name: Check out branch
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref_name }}
-          token: \${{ github.token }}
+          ref: ${{ github.sha }}
+          token: ${{ github.token }}
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -46,4 +46,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
           git commit -m "style: format project files with Prettier"
-          git push origin "HEAD:\${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
