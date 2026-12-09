@@ -1,6 +1,9 @@
-name: Deploy static workspace to GitHub Pages
+name: Deploy Signal Foundry to GitHub Pages
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:

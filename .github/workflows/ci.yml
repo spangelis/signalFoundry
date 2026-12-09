@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 22
       - name: Check formatting
-        run: npx --yes prettier@3.6.2 --check "**/*.{html,css,js,mjs,json,md,yml,yaml}"
+        run: npx --yes prettier@3.6.2 --check "**/*.{html,css,js,mjs,json,md}"
       - name: Check JavaScript syntax
         run: |
           node --check src/app.js

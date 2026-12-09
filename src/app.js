@@ -334,7 +334,9 @@ document.addEventListener('click', (event) => {
   }
 });
 window.addEventListener('hashchange', () => route(location.hash.slice(1)));
-$('#new-opportunity')?.addEventListener('click', () => openDialog('opportunity-dialog'));
+['new-opportunity', 'new-opportunity-2'].forEach((id) => {
+  $('#' + id)?.addEventListener('click', () => openDialog('opportunity-dialog'));
+});
 $('#new-experiment')?.addEventListener('click', () => {
   refreshOpportunityOptions();
   openDialog('experiment-dialog');

@@ -1,0 +1,51 @@
+name: Claude product review
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Необязательно: точный ID Claude-модели из каталога Claudexia"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: claude-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    name: Получить консультацию Claude
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check that the API key is configured
+        env:
+          CLAUDEXIA_API_KEY: ${{ secrets.CLAUDEXIA_API_KEY }}
+        run: |
+          if [ -z "$CLAUDEXIA_API_KEY" ]; then
+            echo "::error::Добавь CLAUDEXIA_API_KEY в Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+      - name: Run product and technical review
+        env:
+          CLAUDEXIA_API_KEY: ${{ secrets.CLAUDEXIA_API_KEY }}
+          CLAUDEXIA_MODEL: ${{ inputs.model }}
+        run: node scripts/claude-review.mjs
+      - name: Save review as a downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-review
+          path: reports/claude-review.md
+          if-no-files-found: error
+          retention-days: 14
