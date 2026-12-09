@@ -27,6 +27,7 @@ import {
   ChevronRight,
   CircleDollarSign,
   Clock3,
+  Command,
   Cpu,
   Database,
   ExternalLink,
