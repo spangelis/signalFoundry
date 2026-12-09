@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+  pull_request:
     branches: [main]
 
 permissions:
@@ -13,10 +14,8 @@ jobs:
     steps:
       - name: Configure Git object format
         run: git config --global init.defaultObjectFormat sha256
-      - name: Checkout main
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: main
       - name: Validate static app
         run: |
           test -f index.html
@@ -25,3 +24,4 @@ jobs:
           test -f src/data.js
           node --check src/app.js
           node --check src/data.js
+          node --check scripts/claude-review.mjs
