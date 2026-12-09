@@ -1,12 +1,33 @@
 # Roadmap
 
-## Phase 0 — Foundation (current)
+## Phase 0 — Night City UI prototype
 
-- Static interactive workspace and local state.
-- Evidence-first data policy and demo labeling.
-- Module boundaries, model/provider agnosticism and Pages workflow.
+- React + Vite application with a custom Night City design system.
+- Large category districts instead of a generic CRM sidebar and Kanban board.
+- Project command center with milestone-derived progress, agent council, task queue and conversion ladder.
+- Local demo controls for sprint actions, approvals, founder messages, budget allocation and Action Registry proposals.
+- Explicit demo labeling; no live collection, model calls, email sending or real financial events.
+- GitHub Pages preview to validate the product experience before backend implementation.
 
-## Phase 1 — Reliable radar
+## Phase 1 — Backend foundation
+
+- Cloudflare Worker application shell and authenticated private workspace.
+- PostgreSQL schema and versioned SQL migrations.
+- Repository ports with PostgreSQL adapter; keep domain logic database-agnostic.
+- Append-only event log, task contracts, task runs, artifacts and approval records.
+- Budget reservation / settlement ledger and policy engine.
+- Action Registry manifests and feature flags.
+- Tests for invariants, idempotency, budgets, policy and state transitions.
+
+## Phase 2 — Sprint Engine
+
+- One project, one sprint with budget, deadline, success criterion and stop condition.
+- Deterministic task runner, one analyst, one independent Red Team pass and coordinator.
+- Evidence IDs and programmatic acceptance checks.
+- Founder approval queue.
+- Dry-run B2B workflow with simulated replies; real sending remains disabled.
+
+## Phase 3 — Reliable radar
 
 - RSS / Atom adapter with conditional requests and per-source rate limits.
 - Hacker News and GitHub public events/releases.
@@ -14,30 +35,17 @@
 - Snapshot history and delta calculations.
 - Source health, freshness and collection error dashboard.
 
-## Phase 2 — Evidence and sensemaking
+## Phase 4 — Evidence and B2B conversion
 
 - Evidence ledger with publish/event/collection dates.
 - Topic clustering and human merge/split.
-- Regional/category taxonomy.
-- Separate signal, evidence and commercial scores.
-- Exportable Markdown research brief with citations.
+- Lead ladder: message → Offer Pack → concierge → paid pilot → MVP.
+- Interview and reply handling with privacy boundaries.
+- Small, approved real-world experiments only after dry-run validation.
 
-## Phase 3 — Opportunity validation
+## Phase 5 — Toolsmith and project foundry
 
-- Opportunity hypotheses, buyer profiles and competitor alternatives.
-- Interview CRM-lite with privacy boundaries.
-- Experiment templates, success thresholds and outcome log.
-- Concierge offer and first paid pilot tracking.
-
-## Phase 4 — AI council
-
-- Generic LLM port and local-model adapter.
-- One analyst + independent Red Team pipeline.
-- JSON schemas, prompt versioning, token budgets, retries and audit log.
-- Human approval before external side effects.
-
-## Phase 5 — Project foundry
-
+- Toolsmith proposals for configuration-only actions.
 - Repository template generation and task decomposition.
 - Architecture / threat model / CI scaffolding.
 - Distribution assets and launch checklist.
@@ -45,4 +53,4 @@
 
 ## Non-goals until evidence demands them
 
-Kubernetes, Kafka, multi-agent swarms on every item, vector database, multi-tenant billing, autonomous spending and broad scraping of every platform.
+Kubernetes, Kafka, microservices, vector databases, multi-tenant billing, autonomous spending, broad scraping of every platform and agent swarms on every item.
