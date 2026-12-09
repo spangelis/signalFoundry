@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: "Необязательно: точный ID Claude-модели из каталога Claudexia"
+        description: "Необязательно: точный ID только Claude Opus 5.5; другие версии будут отклонены"
         required: false
         type: string
 
