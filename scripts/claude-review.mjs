@@ -49,7 +49,7 @@ function extractModelIds(payload) {
     .filter(Boolean);
 }
 
-const ALLOWED_MODEL_PATTERN = /(?:^|\\/)claude-opus-5-5(?:$|[-_.])/i;
+const ALLOWED_MODEL_PATTERN = /(?:^|[/])claude-opus-5-5(?:$|[-_.])/i;
 
 function isAllowedModel(modelId) {
   return ALLOWED_MODEL_PATTERN.test(modelId);
