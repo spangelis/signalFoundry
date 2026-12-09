@@ -31,10 +31,8 @@ jobs:
           test -f src/app.js
           node --check src/app.js
           node --check src/data.js
-      - name: Enable and configure GitHub Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
