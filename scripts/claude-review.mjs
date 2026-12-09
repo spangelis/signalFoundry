@@ -64,9 +64,7 @@ function chooseModel(modelIds) {
     }
 
     if (!modelIds.includes(PREFERRED_MODEL)) {
-      throw new Error(
-        'Указанная модель Claude Opus 5.5 отсутствует в текущем каталоге Claudexia.',
-      );
+      throw new Error('Указанная модель Claude Opus 5.5 отсутствует в текущем каталоге Claudexia.');
     }
 
     return PREFERRED_MODEL;
@@ -179,7 +177,9 @@ if (args.has('--list-models')) {
 const modelId = chooseModel(modelIds);
 
 if (!modelId) {
-  console.error('Не нашёл Claude Opus 5.5 в каталоге Claudexia. Другие модели использовать запрещено.');
+  console.error(
+    'Не нашёл Claude Opus 5.5 в каталоге Claudexia. Другие модели использовать запрещено.',
+  );
   process.exit(1);
 }
 
