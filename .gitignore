@@ -1,0 +1,5 @@
+# Local secrets and AI-generated reports
+.env
+.env.*
+!.env.example
+reports/

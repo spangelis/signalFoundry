@@ -1,0 +1,14 @@
+{
+  "name": "signal-foundry",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Мастерская поиска идей, проверки спроса и запуска маленьких проектов",
+  "scripts": {
+    "format": "prettier --write \"**/*.{html,css,js,mjs,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{html,css,js,mjs,json,md,yml,yaml}\"",
+    "check": "node --check src/app.js && node --check src/data.js && node --check scripts/claude-review.mjs"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}

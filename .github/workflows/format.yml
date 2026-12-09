@@ -1,0 +1,56 @@
+name: Format code
+
+on:
+  push:
+    branches:
+      - redesign/command-center
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - '**.mjs'
+      - '**.json'
+      - '**.md'
+      - '**.yml'
+      - '**.yaml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: format-command-center
+  cancel-in-progress: true
+
+jobs:
+  format:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch and check out the feature branch
+        run: |
+          git fetch origin +refs/heads/redesign/command-center:refs/remotes/origin/redesign/command-center
+          git checkout -B redesign/command-center refs/remotes/origin/redesign/command-center
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Format project files
+        run: npx --yes prettier@3.6.2 --write "**/*.{html,css,js,mjs,json,md,yml,yaml}"
+      - name: Commit formatting changes
+        run: |
+          if git diff --quiet; then
+            echo "All files are already formatted."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "style: format project files with Prettier"
+          git push origin HEAD:redesign/command-center
