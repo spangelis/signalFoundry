@@ -1,111 +1,641 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f7f6f0" />
-  <meta name="description" content="Signal Foundry помогает находить рыночные возможности, проверять спрос и запускать небольшие проекты." />
-  <title>Signal Foundry — от идеи до первого клиента</title>
-  <link rel="stylesheet" href="./assets/styles.css" />
-  <script type="module" src="./src/app.js"></script>
-</head>
-<body>
-<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 6-6"/></symbol>
-  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4 12.75c.6.4 1 1.05 1 1.75h6c0-.7.4-1.35 1-1.75A7 7 0 0 0 12 2z"/></symbol>
-  <symbol id="i-tests" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-5 9a2 2 0 0 0 1.75 3h10.5A2 2 0 0 0 19 18l-5-9V3M8 15h8"/></symbol>
-  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1 1-2 4-2 4s3-1 4-2m4-5 4 4m-7-1c-2-3-1-7 2-10 3-3 7-3 10-3 0 3 0 7-3 10-3 3-7 4-10 2zm6-5h.01M7 17l-2 2m4-5-3 3"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
-  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1zm13-9a3 3 0 1 0-1-5.8M18 14a5 5 0 0 1 3 5v1"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zm0 0V22m4-16h8"/></symbol>
-  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1L11 7.4h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4"/></symbol>
-  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 10v11h18V10M2 10l2-7h16l2 7a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2zm5 11v-6h5v6"/></symbol>
-  <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 3.8 5l-1 4a2 2 0 0 1-3.3 1L15 15H9l-2.5 3a2 2 0 0 1-3.3-1l-1-4A4 4 0 0 1 6 8zM7 11v4m-2-2h4m7-1h.01M18 14h.01"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
-</svg>
-<div class="app-shell">
-  <aside class="sidebar">
-    <a class="brand" href="#home" data-nav="home"><span class="brand-mark">sf<i></i></span><span class="brand-copy"><b>signal foundry</b><small>МАСТЕРСКАЯ ВОЗМОЖНОСТЕЙ</small></span></a>
-    <div class="nav-caption">ТВОЯ МАСТЕРСКАЯ</div>
-    <nav class="main-nav" aria-label="Основная навигация">
-      <a class="nav-link active" href="#home" data-nav="home"><svg><use href="#i-home"/></svg><span>Мой маршрут</span></a>
-      <a class="nav-link" href="#radar" data-nav="radar"><svg><use href="#i-radar"/></svg><span>Пульс рынка</span></a>
-      <a class="nav-link" href="#ideas" data-nav="ideas"><svg><use href="#i-bulb"/></svg><span>Идеи для заработка</span></a>
-      <a class="nav-link" href="#tests" data-nav="tests"><svg><use href="#i-tests"/></svg><span>Проверка идеи</span></a>
-      <a class="nav-link" href="#projects" data-nav="projects"><svg><use href="#i-rocket"/></svg><span>Мои проекты</span></a>
-    </nav>
-    <div class="nav-caption nav-caption-gap">ИНСТРУМЕНТЫ</div>
-    <nav class="main-nav" aria-label="Инструменты">
-      <a class="nav-link" href="#markets" data-nav="markets"><svg><use href="#i-globe"/></svg><span>Рынки и страны</span></a>
-      <a class="nav-link" href="#agents" data-nav="agents"><svg><use href="#i-team"/></svg><span>Команда ИИ</span></a>
-      <a class="nav-link" href="#guide" data-nav="guide"><svg><use href="#i-book"/></svg><span>Обучение без жаргона</span></a>
-    </nav>
-    <div class="sidebar-bottom">
-      <div class="sidebar-note"><span>✳</span><p><b>Сначала спрос.</b><br/>Потом код.</p></div>
-      <a class="nav-link" href="#settings" data-nav="settings"><svg><use href="#i-settings"/></svg><span>Настройки</span></a>
-      <div class="sidebar-foot">ЛИЧНАЯ МАСТЕРСКАЯ · DEMO</div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f0" />
+    <meta
+      name="description"
+      content="Signal Foundry помогает находить рыночные возможности, проверять спрос и запускать небольшие проекты."
+    />
+    <title>Signal Foundry — от идеи до первого клиента</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+      </symbol>
+      <symbol id="i-radar" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="4" />
+        <path d="m12 12 6-6" />
+      </symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24">
+        <path
+          d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4 12.75c.6.4 1 1.05 1 1.75h6c0-.7.4-1.35 1-1.75A7 7 0 0 0 12 2z"
+        />
+      </symbol>
+      <symbol id="i-tests" viewBox="0 0 24 24">
+        <path d="M9 3h6m-5 0v6l-5 9a2 2 0 0 0 1.75 3h10.5A2 2 0 0 0 19 18l-5-9V3M8 15h8" />
+      </symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24">
+        <path
+          d="M5 15c-1 1-2 4-2 4s3-1 4-2m4-5 4 4m-7-1c-2-3-1-7 2-10 3-3 7-3 10-3 0 3 0 7-3 10-3 3-7 4-10 2zm6-5h.01M7 17l-2 2m4-5-3 3"
+        />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+      </symbol>
+      <symbol id="i-team" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3" />
+        <path d="M3 20v-1a6 6 0 0 1 12 0v1zm13-9a3 3 0 1 0-1-5.8M18 14a5 5 0 0 1 3 5v1" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zm0 0V22m4-16h8" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path
+          d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1L11 7.4h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2z"
+        />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="7" />
+        <path d="m16 16 5 5" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24">
+        <rect x="5" y="5" width="14" height="14" rx="2" />
+        <path d="M9 9h6v6H9zM9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4" />
+      </symbol>
+      <symbol id="i-shop" viewBox="0 0 24 24">
+        <path
+          d="M3 10v11h18V10M2 10l2-7h16l2 7a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2zm5 11v-6h5v6"
+        />
+      </symbol>
+      <symbol id="i-game" viewBox="0 0 24 24">
+        <path
+          d="M6 8h12a4 4 0 0 1 3.8 5l-1 4a2 2 0 0 1-3.3 1L15 15H9l-2.5 3a2 2 0 0 1-3.3-1l-1-4A4 4 0 0 1 6 8zM7 11v4m-2-2h4m7-1h.01M18 14h.01"
+        />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path
+          d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"
+        />
+      </symbol>
+    </svg>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#home" data-nav="home"
+          ><span class="brand-mark">sf<i></i></span
+          ><span class="brand-copy"
+            ><b>signal foundry</b><small>МАСТЕРСКАЯ ВОЗМОЖНОСТЕЙ</small></span
+          ></a
+        >
+        <div class="nav-caption">ТВОЯ МАСТЕРСКАЯ</div>
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a class="nav-link active" href="#home" data-nav="home"
+            ><svg><use href="#i-home" /></svg><span>Мой маршрут</span></a
+          >
+          <a class="nav-link" href="#radar" data-nav="radar"
+            ><svg><use href="#i-radar" /></svg><span>Пульс рынка</span></a
+          >
+          <a class="nav-link" href="#ideas" data-nav="ideas"
+            ><svg><use href="#i-bulb" /></svg><span>Идеи для заработка</span></a
+          >
+          <a class="nav-link" href="#tests" data-nav="tests"
+            ><svg><use href="#i-tests" /></svg><span>Проверка идеи</span></a
+          >
+          <a class="nav-link" href="#projects" data-nav="projects"
+            ><svg><use href="#i-rocket" /></svg><span>Мои проекты</span></a
+          >
+        </nav>
+        <div class="nav-caption nav-caption-gap">ИНСТРУМЕНТЫ</div>
+        <nav class="main-nav" aria-label="Инструменты">
+          <a class="nav-link" href="#markets" data-nav="markets"
+            ><svg><use href="#i-globe" /></svg><span>Рынки и страны</span></a
+          >
+          <a class="nav-link" href="#agents" data-nav="agents"
+            ><svg><use href="#i-team" /></svg><span>Команда ИИ</span></a
+          >
+          <a class="nav-link" href="#guide" data-nav="guide"
+            ><svg><use href="#i-book" /></svg><span>Обучение без жаргона</span></a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span>✳</span>
+            <p><b>Сначала спрос.</b><br />Потом код.</p>
+          </div>
+          <a class="nav-link" href="#settings" data-nav="settings"
+            ><svg><use href="#i-settings" /></svg><span>Настройки</span></a
+          >
+          <div class="sidebar-foot">ЛИЧНАЯ МАСТЕРСКАЯ · DEMO</div>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span>Signal Foundry</span><i>/</i><b id="crumb-current">Мой маршрут</b>
+          </div>
+          <div class="top-actions">
+            <span class="demo-pill"><i></i> ДЕМО-ДАННЫЕ</span
+            ><button class="icon-button" id="search-focus" type="button" aria-label="Найти сигнал">
+              <svg><use href="#i-search" /></svg></button
+            ><span class="avatar">S</span>
+          </div>
+        </header>
+
+        <section class="page active" id="page-home">
+          <div class="welcome-row">
+            <div>
+              <span class="eyebrow">НЕ НУЖНО СРАЗУ СТРОИТЬ СТАРТАП</span>
+              <h1>От идеи до первых денег.<br /><em>Спокойно и по шагам.</em></h1>
+              <p class="lead">
+                Найди реальную проблему, поговори с теми, кто готов за неё платить, и только потом
+                садись за код.
+              </p>
+              <button class="primary-button" id="new-opportunity" type="button">
+                <svg><use href="#i-plus" /></svg> Записать идею
+              </button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-orbit"></div>
+              <div class="hero-star">✳</div>
+              <div class="paper paper-back"><small>НАБЛЮДЕНИЕ</small><b>?</b></div>
+              <div class="paper paper-front">
+                <small>МАЛЕНЬКИЙ ТЕСТ</small><b>→</b><i>первый клиент</i>
+              </div>
+              <div class="hero-note">ИДЕИ — ЭТО НАЧАЛО,<br />НЕ ОБЯЗАТЕЛЬСТВО</div>
+            </div>
+          </div>
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">ТВОЙ ПУТЬ</span>
+              <h2>Четыре шага к проверенной идее</h2>
+            </div>
+            <small>Без лишней теории и дорогих запусков</small>
+          </div>
+          <div class="route-grid">
+            <article class="route-card lavender">
+              <span>01</span>
+              <div class="route-icon">
+                <svg><use href="#i-radar" /></svg>
+              </div>
+              <h3>Заметь проблему</h3>
+              <p>Где люди теряют время, деньги или нервы?</p>
+              <a href="#radar" data-nav="radar"
+                >Посмотреть сигналы <svg><use href="#i-arrow" /></svg
+              ></a>
+            </article>
+            <article class="route-card peach">
+              <span>02</span>
+              <div class="route-icon">
+                <svg><use href="#i-bulb" /></svg>
+              </div>
+              <h3>Предложи решение</h3>
+              <p>Кто купит, за что и почему именно у тебя?</p>
+              <a href="#ideas" data-nav="ideas"
+                >Собрать гипотезу <svg><use href="#i-arrow" /></svg
+              ></a>
+            </article>
+            <article class="route-card mint">
+              <span>03</span>
+              <div class="route-icon">
+                <svg><use href="#i-tests" /></svg>
+              </div>
+              <h3>Проверь спрос</h3>
+              <p>Разговор или ручной пилот вместо месяца кода.</p>
+              <a href="#tests" data-nav="tests"
+                >Запланировать тест <svg><use href="#i-arrow" /></svg
+              ></a>
+            </article>
+            <article class="route-card yellow">
+              <span>04</span>
+              <div class="route-icon">
+                <svg><use href="#i-rocket" /></svg>
+              </div>
+              <h3>Запусти маленькое</h3>
+              <p>Автоматизируй только то, за что платят.</p>
+              <a href="#projects" data-nav="projects"
+                >Посмотреть проекты <svg><use href="#i-arrow" /></svg
+              ></a>
+            </article>
+          </div>
+          <div class="section-heading section-spaced">
+            <div>
+              <span class="eyebrow">НА ЧТО ПОСМОТРЕТЬ</span>
+              <h2>Несколько идей для исследования</h2>
+            </div>
+            <a class="plain-link" href="#radar" data-nav="radar">Все сигналы ↗</a>
+          </div>
+          <div class="signal-grid" id="home-signals"></div>
+          <div class="bottom-note">
+            <span>✳</span>
+            <p>
+              <b>Не путай интересную тему с бизнесом.</b> Сигнал становится возможностью только
+              после того, как найден покупатель и подтверждена проблема.
+            </p>
+          </div>
+        </section>
+
+        <section class="page" id="page-radar">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">ШАГ 01 · НАБЛЮДАЙ</span>
+              <h1>Пульс рынка</h1>
+              <p class="lead">
+                Примеры изменений и проблем, из которых можно начать исследование. Это отправные
+                точки, а не готовые бизнес-идеи.
+              </p>
+            </div>
+            <span class="page-stamp">01 / 04</span>
+          </div>
+          <div class="toolbar">
+            <input
+              id="signal-search"
+              class="search-input"
+              type="search"
+              placeholder="Поиск по проблемам и темам…"
+            /><select id="signal-region">
+              <option value="all">Все регионы</option>
+              <option>Россия</option>
+              <option>Global</option>
+              <option>США</option></select
+            ><select id="signal-category">
+              <option value="all">Все категории</option>
+              <option>AI / разработка</option>
+              <option>Малый бизнес</option>
+              <option>Игры</option>
+            </select>
+          </div>
+          <div class="signal-grid" id="signals-list"></div>
+        </section>
+
+        <section class="page" id="page-ideas">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">ШАГ 02 · ПРИДУМАЙ ПРЕДЛОЖЕНИЕ</span>
+              <h1>Идеи для заработка</h1>
+              <p class="lead">
+                Смотри на каждую идею через покупателя, его проблему и самый дешёвый способ
+                проверить интерес.
+              </p>
+            </div>
+            <button class="primary-button" id="new-opportunity-2" type="button">
+              <svg><use href="#i-plus" /></svg> Новая идея
+            </button>
+          </div>
+          <div class="toolbar">
+            <input
+              id="opportunity-search"
+              class="search-input"
+              type="search"
+              placeholder="Найти идею…"
+            /><select id="opportunity-region">
+              <option value="all">Все регионы</option>
+              <option>Россия</option>
+              <option>Global</option></select
+            ><select id="opportunity-status">
+              <option value="all">Любой этап</option>
+              <option value="discovery">Изучаем</option>
+              <option value="validation">Проверяем спрос</option>
+              <option value="building">Делаем</option>
+              <option value="parked">На паузе</option>
+            </select>
+          </div>
+          <div class="idea-list" id="opportunities-list"></div>
+        </section>
+
+        <section class="page" id="page-tests">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">ШАГ 03 · ПРОВЕРЬ</span>
+              <h1>Проверка идеи</h1>
+              <p class="lead">
+                У каждого эксперимента есть гипотеза и понятный признак успеха. Передвигай карточку
+                по мере того, как узнаёшь новое.
+              </p>
+            </div>
+            <button class="primary-button" id="new-experiment" type="button">
+              <svg><use href="#i-plus" /></svg> Новый тест
+            </button>
+          </div>
+          <div class="board-intro">
+            ● Твой небольшой план экспериментов <span>Обновляй этап прямо в карточке</span>
+          </div>
+          <div class="kanban-board" id="experiment-board"></div>
+        </section>
+
+        <section class="page" id="page-projects">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">ШАГ 04 · СОЗДАЙ</span>
+              <h1>Мои проекты</h1>
+              <p class="lead">
+                Сюда попадают идеи, которые уже прошли проверку и заслужили время на разработку.
+              </p>
+            </div>
+          </div>
+          <div class="empty-project">
+            <div class="empty-art">✳<i>↗</i></div>
+            <h2>Пока здесь свободно</h2>
+            <p>
+              Не нужно превращать каждую любопытную мысль в приложение. Сначала найди человека,
+              которому нужен результат.
+            </p>
+            <a href="#ideas" data-nav="ideas">Вернуться к идеям ↗</a>
+          </div>
+        </section>
+
+        <section class="page" id="page-markets">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">ГДЕ ИСКАТЬ ПОКУПАТЕЛЯ</span>
+              <h1>Рынки и страны</h1>
+              <p class="lead">
+                Выбирай рынок не по размеру на слайде, а по доступности первых десяти разговоров с
+                покупателями.
+              </p>
+            </div>
+          </div>
+          <div class="market-grid">
+            <article class="market-card market-ru">
+              <span>🇷🇺</span><small>БЛИЖЕ К ПЕРВЫМ КЛИЕНТАМ</small>
+              <h2>Россия и СНГ</h2>
+              <p>
+                Автоматизация небольших компаний, документы, локальные инструменты для специалистов
+                и сервисных команд.
+              </p>
+              <b>Кого ты можешь спросить уже на этой неделе?</b>
+            </article>
+            <article class="market-card market-global">
+              <span>🌍</span><small>ШИРОКОЕ ПОЛЕ ИДЕЙ</small>
+              <h2>Международный рынок</h2>
+              <p>
+                Инструменты для разработчиков, вертикальные SaaS, AI-инфраструктура и небольшие
+                продукты для авторов.
+              </p>
+              <b>Сможешь ли ты найти нишевое сообщество?</b>
+            </article>
+            <article class="market-card market-us">
+              <span>🇺🇸</span><small>ИНДИ-ЭКОСИСТЕМА</small>
+              <h2>США и англоязычный рынок</h2>
+              <p>
+                Indie hacking, creator economy, игровые сообщества, микросервисы и платные
+                инструменты для узких задач.
+              </p>
+              <b>Есть ли доступный канал дистрибуции?</b>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-agents">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">ПОМОЩНИКИ, А НЕ АВТОПИЛОТ</span>
+              <h1>Команда ИИ</h1>
+              <p class="lead">
+                Роли, которые помогают думать, исследовать и проверять решения. Важные выводы всё
+                равно подтверждает человек.
+              </p>
+            </div>
+          </div>
+          <div class="agents-intro">
+            <span>✳</span>
+            <div>
+              <b>Один основатель — несколько точек зрения.</b>
+              <p>
+                Не обязательно запускать всех агентов одновременно. Начни с разведчика, аналитика и
+                независимого критика.
+              </p>
+            </div>
+          </div>
+          <div class="agent-grid" id="agent-grid"></div>
+        </section>
+
+        <section class="page" id="page-guide">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">ПОНЯТНО, ДАЖЕ ЕСЛИ ТЫ НОВИЧОК</span>
+              <h1>Обучение без жаргона</h1>
+              <p class="lead">
+                Короткий словарь, который нужен между проблемой клиента и первой оплатой.
+              </p>
+            </div>
+          </div>
+          <div class="guide-list">
+            <article>
+              <span>01</span>
+              <div>
+                <h2>Гипотеза</h2>
+                <p>
+                  Предположение, которое ещё не доказано. Например: «владельцы маленьких агентств
+                  теряют деньги, потому что не видят стоимость работы ИИ по каждому клиенту».
+                </p>
+              </div>
+            </article>
+            <article>
+              <span>02</span>
+              <div>
+                <h2>Покупатель</h2>
+                <p>
+                  Конкретный человек или компания, у кого есть проблема и возможность заплатить за
+                  её решение. «Все пользователи интернета» — не покупатель.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span>03</span>
+              <div>
+                <h2>Проверка спроса</h2>
+                <p>
+                  Разговор, предложение услуги, тест цены или предзаказ. Цель — получить поведение и
+                  обязательства, а не только комплименты.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span>04</span>
+              <div>
+                <h2>MVP</h2>
+                <p>
+                  Самая маленькая версия решения, которая уже приносит клиенту пользу. Иногда это
+                  таблица и ручная работа, а не приложение.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span>05</span>
+              <div>
+                <h2>Первый платный пилот</h2>
+                <p>
+                  Ограниченная по сроку и объёму работа за деньги. Помогает понять, ценен ли
+                  результат на практике.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">ТВОИ ДАННЫЕ</span>
+              <h1>Настройки</h1>
+              <p class="lead">
+                Сейчас мастерская работает локально в этом браузере. Здесь можно вернуть
+                демонстрационное состояние.
+              </p>
+            </div>
+          </div>
+          <div class="settings-card">
+            <div class="settings-symbol">
+              <svg><use href="#i-settings" /></svg>
+            </div>
+            <div>
+              <h2>Локальные данные</h2>
+              <p>
+                Твои гипотезы и эксперименты сохраняются в localStorage текущего браузера. Они не
+                синхронизируются между устройствами.
+              </p>
+              <button class="secondary-button" id="reset-demo" type="button">
+                Сбросить демо-данные
+              </button>
+            </div>
+          </div>
+          <div class="settings-card">
+            <div class="settings-symbol mint-symbol">
+              <svg><use href="#i-check" /></svg>
+            </div>
+            <div>
+              <h2>Демонстрационные примеры</h2>
+              <p>
+                Рыночные карточки в этой версии не являются живой статистикой. Источники пока не
+                подключены к автоматическому сбору данных.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <b>signal foundry</b
+          ><span>Маленькие эксперименты. Реальные покупатели. Первые деньги.</span>
+        </footer>
+      </main>
     </div>
-  </aside>
-  <main class="main-area">
-    <header class="topbar"><div class="breadcrumb"><span>Signal Foundry</span><i>/</i><b id="crumb-current">Мой маршрут</b></div><div class="top-actions"><span class="demo-pill"><i></i> ДЕМО-ДАННЫЕ</span><button class="icon-button" id="search-focus" type="button" aria-label="Найти сигнал"><svg><use href="#i-search"/></svg></button><span class="avatar">S</span></div></header>
 
-    <section class="page active" id="page-home">
-      <div class="welcome-row">
-        <div><span class="eyebrow">НЕ НУЖНО СРАЗУ СТРОИТЬ СТАРТАП</span><h1>От идеи до первых денег.<br/><em>Спокойно и по шагам.</em></h1><p class="lead">Найди реальную проблему, поговори с теми, кто готов за неё платить, и только потом садись за код.</p><button class="primary-button" id="new-opportunity" type="button"><svg><use href="#i-plus"/></svg> Записать идею</button></div>
-        <div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><div class="hero-star">✳</div><div class="paper paper-back"><small>НАБЛЮДЕНИЕ</small><b>?</b></div><div class="paper paper-front"><small>МАЛЕНЬКИЙ ТЕСТ</small><b>→</b><i>первый клиент</i></div><div class="hero-note">ИДЕИ — ЭТО НАЧАЛО,<br/>НЕ ОБЯЗАТЕЛЬСТВО</div></div>
-      </div>
-      <div class="section-heading"><div><span class="eyebrow">ТВОЙ ПУТЬ</span><h2>Четыре шага к проверенной идее</h2></div><small>Без лишней теории и дорогих запусков</small></div>
-      <div class="route-grid">
-        <article class="route-card lavender"><span>01</span><div class="route-icon"><svg><use href="#i-radar"/></svg></div><h3>Заметь проблему</h3><p>Где люди теряют время, деньги или нервы?</p><a href="#radar" data-nav="radar">Посмотреть сигналы <svg><use href="#i-arrow"/></svg></a></article>
-        <article class="route-card peach"><span>02</span><div class="route-icon"><svg><use href="#i-bulb"/></svg></div><h3>Предложи решение</h3><p>Кто купит, за что и почему именно у тебя?</p><a href="#ideas" data-nav="ideas">Собрать гипотезу <svg><use href="#i-arrow"/></svg></a></article>
-        <article class="route-card mint"><span>03</span><div class="route-icon"><svg><use href="#i-tests"/></svg></div><h3>Проверь спрос</h3><p>Разговор или ручной пилот вместо месяца кода.</p><a href="#tests" data-nav="tests">Запланировать тест <svg><use href="#i-arrow"/></svg></a></article>
-        <article class="route-card yellow"><span>04</span><div class="route-icon"><svg><use href="#i-rocket"/></svg></div><h3>Запусти маленькое</h3><p>Автоматизируй только то, за что платят.</p><a href="#projects" data-nav="projects">Посмотреть проекты <svg><use href="#i-arrow"/></svg></a></article>
-      </div>
-      <div class="section-heading section-spaced"><div><span class="eyebrow">НА ЧТО ПОСМОТРЕТЬ</span><h2>Несколько идей для исследования</h2></div><a class="plain-link" href="#radar" data-nav="radar">Все сигналы ↗</a></div>
-      <div class="signal-grid" id="home-signals"></div>
-      <div class="bottom-note"><span>✳</span><p><b>Не путай интересную тему с бизнесом.</b> Сигнал становится возможностью только после того, как найден покупатель и подтверждена проблема.</p></div>
-    </section>
+    <dialog class="modal" id="opportunity-dialog">
+      <form id="opportunity-form">
+        <div class="modal-heading">
+          <div>
+            <span class="eyebrow">НОВАЯ ГИПОТЕЗА</span>
+            <h2>Запиши свою идею</h2>
+          </div>
+          <button
+            class="modal-close"
+            type="button"
+            data-close="opportunity-dialog"
+            aria-label="Закрыть"
+          >
+            ×
+          </button>
+        </div>
+        <label
+          >Какой результат ты предлагаешь?<input
+            name="title"
+            required
+            maxlength="120"
+            placeholder="Например, отчёт о расходах ИИ для агентств"
+        /></label>
+        <label
+          >Какую проблему решаешь?<textarea
+            name="problem"
+            required
+            rows="3"
+            placeholder="Что сейчас не получается у человека?"
+          ></textarea>
+        </label>
+        <label
+          >Кто может за это заплатить?<input
+            name="buyer"
+            placeholder="Например, владелец небольшого агентства"
+        /></label>
+        <div class="form-pair">
+          <label
+            >Рынок<select name="region">
+              <option>Россия</option>
+              <option>Global</option>
+            </select></label
+          ><label
+            >Тип решения<select name="category">
+              <option>Услуга / ручная работа</option>
+              <option>Маленький SaaS</option>
+              <option>Инструмент для разработчиков</option>
+              <option>Инструмент для авторов</option>
+              <option>Игры</option>
+            </select></label
+          >
+        </div>
+        <label
+          >Самый дешёвый первый шаг<input
+            name="firstStep"
+            placeholder="Например, поговорить с пятью покупателями"
+        /></label>
+        <div class="modal-actions">
+          <button class="secondary-button" type="button" data-close="opportunity-dialog">
+            Отмена</button
+          ><button class="primary-button" type="submit">Сохранить идею</button>
+        </div>
+      </form>
+    </dialog>
 
-    <section class="page" id="page-radar"><div class="page-heading"><div><span class="eyebrow">ШАГ 01 · НАБЛЮДАЙ</span><h1>Пульс рынка</h1><p class="lead">Примеры изменений и проблем, из которых можно начать исследование. Это отправные точки, а не готовые бизнес-идеи.</p></div><span class="page-stamp">01 / 04</span></div><div class="toolbar"><input id="signal-search" class="search-input" type="search" placeholder="Поиск по проблемам и темам…"/><select id="signal-region"><option value="all">Все регионы</option><option>Россия</option><option>Global</option><option>США</option></select><select id="signal-category"><option value="all">Все категории</option><option>AI / разработка</option><option>Малый бизнес</option><option>Игры</option></select></div><div class="signal-grid" id="signals-list"></div></section>
-
-    <section class="page" id="page-ideas"><div class="page-heading"><div><span class="eyebrow">ШАГ 02 · ПРИДУМАЙ ПРЕДЛОЖЕНИЕ</span><h1>Идеи для заработка</h1><p class="lead">Смотри на каждую идею через покупателя, его проблему и самый дешёвый способ проверить интерес.</p></div><button class="primary-button" id="new-opportunity-2" type="button"><svg><use href="#i-plus"/></svg> Новая идея</button></div><div class="toolbar"><input id="opportunity-search" class="search-input" type="search" placeholder="Найти идею…"/><select id="opportunity-region"><option value="all">Все регионы</option><option>Россия</option><option>Global</option></select><select id="opportunity-status"><option value="all">Любой этап</option><option value="discovery">Изучаем</option><option value="validation">Проверяем спрос</option><option value="building">Делаем</option><option value="parked">На паузе</option></select></div><div class="idea-list" id="opportunities-list"></div></section>
-
-    <section class="page" id="page-tests"><div class="page-heading"><div><span class="eyebrow">ШАГ 03 · ПРОВЕРЬ</span><h1>Проверка идеи</h1><p class="lead">У каждого эксперимента есть гипотеза и понятный признак успеха. Передвигай карточку по мере того, как узнаёшь новое.</p></div><button class="primary-button" id="new-experiment" type="button"><svg><use href="#i-plus"/></svg> Новый тест</button></div><div class="board-intro">● Твой небольшой план экспериментов <span>Обновляй этап прямо в карточке</span></div><div class="kanban-board" id="experiment-board"></div></section>
-
-    <section class="page" id="page-projects"><div class="page-heading"><div><span class="eyebrow">ШАГ 04 · СОЗДАЙ</span><h1>Мои проекты</h1><p class="lead">Сюда попадают идеи, которые уже прошли проверку и заслужили время на разработку.</p></div></div><div class="empty-project"><div class="empty-art">✳<i>↗</i></div><h2>Пока здесь свободно</h2><p>Не нужно превращать каждую любопытную мысль в приложение. Сначала найди человека, которому нужен результат.</p><a href="#ideas" data-nav="ideas">Вернуться к идеям ↗</a></div></section>
-
-    <section class="page" id="page-markets"><div class="page-heading"><div><span class="eyebrow">ГДЕ ИСКАТЬ ПОКУПАТЕЛЯ</span><h1>Рынки и страны</h1><p class="lead">Выбирай рынок не по размеру на слайде, а по доступности первых десяти разговоров с покупателями.</p></div></div><div class="market-grid"><article class="market-card market-ru"><span>🇷🇺</span><small>БЛИЖЕ К ПЕРВЫМ КЛИЕНТАМ</small><h2>Россия и СНГ</h2><p>Автоматизация небольших компаний, документы, локальные инструменты для специалистов и сервисных команд.</p><b>Кого ты можешь спросить уже на этой неделе?</b></article><article class="market-card market-global"><span>🌍</span><small>ШИРОКОЕ ПОЛЕ ИДЕЙ</small><h2>Международный рынок</h2><p>Инструменты для разработчиков, вертикальные SaaS, AI-инфраструктура и небольшие продукты для авторов.</p><b>Сможешь ли ты найти нишевое сообщество?</b></article><article class="market-card market-us"><span>🇺🇸</span><small>ИНДИ-ЭКОСИСТЕМА</small><h2>США и англоязычный рынок</h2><p>Indie hacking, creator economy, игровые сообщества, микросервисы и платные инструменты для узких задач.</p><b>Есть ли доступный канал дистрибуции?</b></article></div></section>
-
-    <section class="page" id="page-agents"><div class="page-heading"><div><span class="eyebrow">ПОМОЩНИКИ, А НЕ АВТОПИЛОТ</span><h1>Команда ИИ</h1><p class="lead">Роли, которые помогают думать, исследовать и проверять решения. Важные выводы всё равно подтверждает человек.</p></div></div><div class="agents-intro"><span>✳</span><div><b>Один основатель — несколько точек зрения.</b><p>Не обязательно запускать всех агентов одновременно. Начни с разведчика, аналитика и независимого критика.</p></div></div><div class="agent-grid" id="agent-grid"></div></section>
-
-    <section class="page" id="page-guide"><div class="page-heading"><div><span class="eyebrow">ПОНЯТНО, ДАЖЕ ЕСЛИ ТЫ НОВИЧОК</span><h1>Обучение без жаргона</h1><p class="lead">Короткий словарь, который нужен между проблемой клиента и первой оплатой.</p></div></div><div class="guide-list"><article><span>01</span><div><h2>Гипотеза</h2><p>Предположение, которое ещё не доказано. Например: «владельцы маленьких агентств теряют деньги, потому что не видят стоимость работы ИИ по каждому клиенту».</p></div></article><article><span>02</span><div><h2>Покупатель</h2><p>Конкретный человек или компания, у кого есть проблема и возможность заплатить за её решение. «Все пользователи интернета» — не покупатель.</p></div></article><article><span>03</span><div><h2>Проверка спроса</h2><p>Разговор, предложение услуги, тест цены или предзаказ. Цель — получить поведение и обязательства, а не только комплименты.</p></div></article><article><span>04</span><div><h2>MVP</h2><p>Самая маленькая версия решения, которая уже приносит клиенту пользу. Иногда это таблица и ручная работа, а не приложение.</p></div></article><article><span>05</span><div><h2>Первый платный пилот</h2><p>Ограниченная по сроку и объёму работа за деньги. Помогает понять, ценен ли результат на практике.</p></div></article></div></section>
-
-    <section class="page" id="page-settings"><div class="page-heading"><div><span class="eyebrow">ТВОИ ДАННЫЕ</span><h1>Настройки</h1><p class="lead">Сейчас мастерская работает локально в этом браузере. Здесь можно вернуть демонстрационное состояние.</p></div></div><div class="settings-card"><div class="settings-symbol"><svg><use href="#i-settings"/></svg></div><div><h2>Локальные данные</h2><p>Твои гипотезы и эксперименты сохраняются в localStorage текущего браузера. Они не синхронизируются между устройствами.</p><button class="secondary-button" id="reset-demo" type="button">Сбросить демо-данные</button></div></div><div class="settings-card"><div class="settings-symbol mint-symbol"><svg><use href="#i-check"/></svg></div><div><h2>Демонстрационные примеры</h2><p>Рыночные карточки в этой версии не являются живой статистикой. Источники пока не подключены к автоматическому сбору данных.</p></div></div></section>
-
-    <footer class="site-footer"><b>signal foundry</b><span>Маленькие эксперименты. Реальные покупатели. Первые деньги.</span></footer>
-  </main>
-</div>
-
-<dialog class="modal" id="opportunity-dialog"><form id="opportunity-form"><div class="modal-heading"><div><span class="eyebrow">НОВАЯ ГИПОТЕЗА</span><h2>Запиши свою идею</h2></div><button class="modal-close" type="button" data-close="opportunity-dialog" aria-label="Закрыть">×</button></div>
-<label>Какой результат ты предлагаешь?<input name="title" required maxlength="120" placeholder="Например, отчёт о расходах ИИ для агентств"/></label>
-<label>Какую проблему решаешь?<textarea name="problem" required rows="3" placeholder="Что сейчас не получается у человека?"></textarea></label>
-<label>Кто может за это заплатить?<input name="buyer" placeholder="Например, владелец небольшого агентства"/></label>
-<div class="form-pair"><label>Рынок<select name="region"><option>Россия</option><option>Global</option></select></label><label>Тип решения<select name="category"><option>Услуга / ручная работа</option><option>Маленький SaaS</option><option>Инструмент для разработчиков</option><option>Инструмент для авторов</option><option>Игры</option></select></label></div>
-<label>Самый дешёвый первый шаг<input name="firstStep" placeholder="Например, поговорить с пятью покупателями"/></label>
-<div class="modal-actions"><button class="secondary-button" type="button" data-close="opportunity-dialog">Отмена</button><button class="primary-button" type="submit">Сохранить идею</button></div></form></dialog>
-
-<dialog class="modal" id="experiment-dialog"><form id="experiment-form"><div class="modal-heading"><div><span class="eyebrow">МАЛЕНЬКИЙ ЭКСПЕРИМЕНТ</span><h2>Что проверяем?</h2></div><button class="modal-close" type="button" data-close="experiment-dialog" aria-label="Закрыть">×</button></div>
-<label>Название теста<input name="title" required maxlength="120" placeholder="Например, пять разговоров с покупателями"/></label>
-<label>Что должно оказаться правдой?<textarea name="hypothesis" required rows="3" placeholder="Какую гипотезу проверяешь?"></textarea></label>
-<label>Как поймёшь, что тест успешен?<textarea name="success" required rows="2" placeholder="Например, трое из пяти подтвердили проблему, один согласился на пилот"/></label>
-<label>Связанная идея<select name="opportunity" id="experiment-opportunity"><option value="">Не связывать с идеей</option></select></label>
-<div class="modal-actions"><button class="secondary-button" type="button" data-close="experiment-dialog">Отмена</button><button class="primary-button" type="submit">Создать тест</button></div></form></dialog>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body>
+    <dialog class="modal" id="experiment-dialog">
+      <form id="experiment-form">
+        <div class="modal-heading">
+          <div>
+            <span class="eyebrow">МАЛЕНЬКИЙ ЭКСПЕРИМЕНТ</span>
+            <h2>Что проверяем?</h2>
+          </div>
+          <button
+            class="modal-close"
+            type="button"
+            data-close="experiment-dialog"
+            aria-label="Закрыть"
+          >
+            ×
+          </button>
+        </div>
+        <label
+          >Название теста<input
+            name="title"
+            required
+            maxlength="120"
+            placeholder="Например, пять разговоров с покупателями"
+        /></label>
+        <label
+          >Что должно оказаться правдой?<textarea
+            name="hypothesis"
+            required
+            rows="3"
+            placeholder="Какую гипотезу проверяешь?"
+          ></textarea>
+        </label>
+        <label
+          >Как поймёшь, что тест успешен?<textarea
+            name="success"
+            required
+            rows="2"
+            placeholder="Например, трое из пяти подтвердили проблему, один согласился на пилот"
+          />
+        </label>
+        <label
+          >Связанная идея<select name="opportunity" id="experiment-opportunity">
+            <option value="">Не связывать с идеей</option>
+          </select></label
+        >
+        <div class="modal-actions">
+          <button class="secondary-button" type="button" data-close="experiment-dialog">
+            Отмена</button
+          ><button class="primary-button" type="submit">Создать тест</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
 </html>
