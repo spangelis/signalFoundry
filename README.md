@@ -1,54 +1,106 @@
 # Signal Foundry
 
-**Research → Opportunities → Experiments → Products → Revenue**
+**Мастерская поиска идей, проверки спроса и запуска маленьких проектов.**
 
-A personal opportunity-intelligence workspace: discover signals, separate evidence from hype, form business hypotheses, validate demand, then automate repeatable project creation.
+Идея проекта проста: помочь техническому человеку без опыта в аналитике и продажах замечать возможности, находить конкретных покупателей, проверять спрос почти без вложений и только потом превращать повторяемое решение в программу, сервис или игру.
 
-## Current state
-This is a static interactive foundation. Dashboard signals and trends are **demo / research hypotheses**, not live market metrics or investment recommendations. Opportunities and experiments are stored in the current browser's localStorage; they do not sync across devices.
+## Для кого это
 
-Run locally without dependencies, build step or API key:
+Для одного основателя с ограниченным бюджетом. Не нужно заранее разбираться в аналитике, маркетинге или стартап-жаргоне: интерфейс ведёт по шагам и объясняет, что делать, зачем и какой результат считать хорошим.
+
+## Главный принцип
+
+**Не строим агрегатор хайпа. Строим конвейер от наблюдения до первой оплаты.**
+
+1. **Замечаем изменения** — новые продукты, обсуждения, проекты, игры, вакансии, тендеры, жалобы и повторяющиеся задачи.
+2. **Проверяем факты** — источник, дату публикации, дату события, независимые подтверждения и реальную динамику.
+3. **Ищем покупателя** — кто испытывает проблему, как решает её сейчас и сколько это ему стоит.
+4. **Формулируем предложение** — услуга, утилита, микросервис, игра или инструмент для авторов.
+5. **Проверяем спрос** — интервью, ручной пилот, тест цены, предзаказ или демо.
+6. **Делаем маленький продукт** — автоматизируем только то, за что уже готовы платить.
+7. **Приводим клиентов** — дешёвые каналы, сообщества, партнёры, стримеры и личные контакты.
+8. **Считаем результат** — выручка, затраты, повторные покупки, поддержка и удержание.
+
+## Как запустить локально
+
+Никаких сборщиков, зависимостей, аккаунтов или API-ключей для интерфейса не нужно.
+
 ```bash
 python -m http.server 4173
 ```
-Open http://localhost:4173.
 
-## Architecture principles
-- **Low coupling / high cohesion:** domain concepts stay separate from UI and infrastructure.
-- **Ports and adapters:** external sources, repositories and model providers implement narrow contracts.
-- **Evidence-first:** preserve source URL, publication date, event date (when known), collection time, region and confidence.
-- **Model agnostic:** workflows do not depend on one vendor; local models are valid adapters.
-- **Human in the loop:** agents recommend and prepare; the founder approves commercial actions.
-- **Cost-aware:** deterministic aggregation and deduplication happen before LLM calls.
-- **No premature microservices:** begin with a modular monolith and extract only for measured reasons.
+Открой http://localhost:4173.
 
-## Product loop
-1. Radar: collect public signals from RSS, Hacker News, GitHub, Steam and regional sources.
-2. Normalize: deduplicate, timestamp and classify.
-3. Sensemaking: cluster evidence and detect changes against baselines.
-4. Opportunity lab: identify buyer, painful workflow, willingness to pay, competitors and distribution.
-5. Validation: interviews, concierge pilots, pricing tests and tiny MVPs.
-6. Foundry: generate repo templates, architecture notes, backlog and launch assets.
-7. Feedback: record outcomes, revenue, retention, cost and lessons.
+Текущая версия — статическое демо. Идеи и проверки сохраняются в localStorage текущего браузера. Синхронизации, авторизации и серверной базы пока нет.
 
-## Free-first deployment
-GitHub Pages is **not available from a private repository on GitHub Free**. Pages on Free requires a public repository; private source requires an eligible paid plan. Pages sites are public by default even if the source repository is private on an eligible plan.
+## Что уже есть
 
-The Pages workflow is ready, but one-time owner setup is required on an eligible plan: **Settings → Pages → Build and deployment → Source = GitHub Actions**. The workflow token cannot enable Pages at repository level. On GitHub Free, keep this repo private and use a free static host that supports private GitHub repositories (e.g. Cloudflare Pages), or deliberately publish a separate public frontend repository after removing private material.
+- Русскоязычная панель с пошаговым маршрутом к первым деньгам.
+- Иллюстрированная навигация, карточки и кнопки с собственными SVG-иконками.
+- Каталог демонстрационных рыночных сигналов.
+- Создание своих идей и указание предполагаемого покупателя.
+- Доска экспериментов: запланировано → проверяем → узнали новое.
+- Объяснение процесса от проблемы до первого платежа.
+- Команда ИИ с девятью ролями, но экономным режимом запуска.
+- Адаптивная версия для мобильного экрана.
 
-Do not switch this repository to public just to make Pages work. Never publish API keys, credentials, interview notes or private customer/commercial data in static assets. GitHub Pages is suitable for a project showcase/demo, not for running a commercial SaaS product.
+**Важно:** сигналы и начальные идеи помечены как примеры. Это не живые метрики и не подтверждённые возможности рынка.
 
-## Strategy and design
-- [Vision and product strategy](docs/vision.md)
-- [Architecture and module boundaries](docs/architecture.md)
-- [Agent council and operating model](docs/agents.md)
-- [Market validation and go-to-market](docs/go-to-market.md)
-- [Evidence and scoring model](docs/scoring.md)
-- [Roadmap](docs/roadmap.md)
-- [Deployment and privacy](docs/deployment.md)
+## Принципы архитектуры
+
+- Модульный монолит вместо преждевременных микросервисов.
+- Low coupling / high cohesion: модуль отвечает за одну ясную причину изменения.
+- Порты и адаптеры для источников, хранилищ и моделей.
+- Детерминированная агрегация и дедупликация до вызова LLM.
+- Никакой привязки домена к конкретной модели или поставщику.
+- Ключи только в серверных секретах или локальных переменных окружения.
+- ИИ предлагает и готовит материалы; основатель утверждает расходы, публикации и внешние действия.
+
+## Работа с ветками и релизами
+
+Используем облегчённый GitHub Flow без постоянных веток:
+- `main` всегда должна оставаться рабочей.
+- Для крупной функции создаём одну короткоживущую ветку вида `feature/...` или `redesign/...`.
+- Открываем PR в `main`, проверяем CI и используем **Squash and merge**.
+- После слияния удаляем ветку.
+- Релизы отмечаем тегами `v0.2.0`, `v0.3.0` и т. д.
+
+Мелкие исправления можно коммитить напрямую в `main`, когда задача действительно маленькая и CI её проверяет. Не плодим постоянные `develop`, `release` и десятки экспериментальных веток.
+
+## Документы
+
+- [Видение и продуктовая стратегия](docs/vision.md)
+- [Архитектура и границы модулей](docs/architecture.md)
+- [Команда ИИ](docs/agents.md)
+- [Путь от идеи до первых денег](docs/first-earnings.md)
+- [Продажи и привлечение клиентов](docs/go-to-market.md)
+- [Как оценивать идеи и данные](docs/scoring.md)
+- [План развития](docs/roadmap.md)
+- [Подключение ИИ и Claudexia](docs/ai-providers.md)
+- [Подробное задание для Claude](docs/claude-review-prompt.md)
+- [Публикация и приватность](docs/deployment.md)
+
+## Консультация Claude через Claudexia
+
+Один глубокий запрос можно выполнить локально, не кладя секрет в Git:
+
+```powershell
+$env:CLAUDEXIA_API_KEY="НОВЫЙ_КЛЮЧ_ПОСЛЕ_РОТАЦИИ"
+node scripts/claude-review.mjs
+```
+
+Сценарий получает список моделей и сведения о тарифах, выбирает Claude Opus 5.5 по умолчанию (или модель из `CLAUDEXIA_MODEL`), отправляет подготовленный контекст и сохраняет ответ в `reports/claude-review.md`. Файл отчёта и ключ не коммитятся.
+
+**Безопасность:** ранее опубликованный в переписке токен необходимо отозвать. Не использовать его повторно. Не отправлять через внешний шлюз приватные интервью, данные клиентов, пароли и коммерческие секреты. У провайдера нет универсальной гарантии отсутствия хранения/обучения — изучи условия обработки данных до отправки чувствительной информации.
+
+## Публикация
+
+Проект — статический сайт и может работать через GitHub Pages. Публикуемый фронтенд публичен: там нельзя хранить ключи, частные заметки или пользовательские данные. Для личного кабинета с авторизацией и общей базой понадобится отдельный серверный слой.
 
 ## Semantic commits
-Use Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
 
-## License
-Private project. No license is granted for reuse.
+Используем Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
+
+## Лицензия
+
+Проект открыт для просмотра. Перед подключением коммерческих данных, сторонних материалов или распространением производных артефактов нужно отдельно определить лицензионные условия.
