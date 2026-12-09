@@ -1,8 +1,9 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 
-const API_BASE = (
-  process.env.CLAUDEXIA_BASE_URL || 'https://api.claudexia.tech/v1'
-).replace(/\/$/, '');
+const API_BASE = (process.env.CLAUDEXIA_BASE_URL || 'https://api.claudexia.tech/v1').replace(
+  /\/$/,
+  '',
+);
 
 const API_KEY = process.env.CLAUDEXIA_API_KEY;
 const PREFERRED_MODEL = process.env.CLAUDEXIA_MODEL || '';
@@ -12,9 +13,7 @@ const REQUEST_TIMEOUT_MS = 180000;
 const args = new Set(process.argv.slice(2));
 
 if (!API_KEY) {
-  console.error(
-    'Нет CLAUDEXIA_API_KEY. Создай новый ключ и задай его через переменную окружения.',
-  );
+  console.error('Нет CLAUDEXIA_API_KEY. Создай новый ключ и задай его через переменную окружения.');
   process.exit(1);
 }
 
@@ -32,9 +31,7 @@ async function requestApi(path, options = {}) {
   const body = await response.text();
 
   if (!response.ok) {
-    throw new Error(
-      'Claudexia ' + path + ': HTTP ' + response.status + ': ' + body.slice(0, 1000),
-    );
+    throw new Error('Claudexia ' + path + ': HTTP ' + response.status + ': ' + body.slice(0, 1000));
   }
 
   try {
@@ -45,9 +42,7 @@ async function requestApi(path, options = {}) {
 }
 
 function extractModelIds(payload) {
-  const rows = Array.isArray(payload)
-    ? payload
-    : payload.data || payload.models || [];
+  const rows = Array.isArray(payload) ? payload : payload.data || payload.models || [];
 
   return rows
     .map((item) => (typeof item === 'string' ? item : item.id || item.name))
@@ -137,10 +132,7 @@ async function loadProjectContext() {
     return context;
   }
 
-  return (
-    context.slice(0, MAX_CONTEXT_CHARS) +
-    '\n\n[Контекст сокращён по установленному лимиту.]'
-  );
+  return context.slice(0, MAX_CONTEXT_CHARS) + '\n\n[Контекст сокращён по установленному лимиту.]';
 }
 
 const [modelsPayload, modelInfoPayload] = await Promise.all([
@@ -151,9 +143,7 @@ const [modelsPayload, modelInfoPayload] = await Promise.all([
 ]);
 
 const modelIds = extractModelIds(modelsPayload);
-const claudeModelIds = modelIds
-  .filter((modelId) => /claude/i.test(modelId))
-  .sort();
+const claudeModelIds = modelIds.filter((modelId) => /claude/i.test(modelId)).sort();
 
 if (args.has('--list-models')) {
   console.log('Доступные Claude-модели:');
@@ -189,9 +179,7 @@ if (modelDetails) {
 
 const context = await loadProjectContext();
 
-console.log(
-  'Размер контекста проекта: ' + context.length.toLocaleString('ru-RU') + ' символов.',
-);
+console.log('Размер контекста проекта: ' + context.length.toLocaleString('ru-RU') + ' символов.');
 
 if (args.has('--dry-run')) {
   console.log('Предварительный просмотр завершён. Запрос к модели не отправлялся.');
@@ -245,9 +233,7 @@ const result = await requestApi('/chat/completions', {
 const answer = result.choices?.[0]?.message?.content;
 
 if (!answer) {
-  throw new Error(
-    'В ответе нет choices[0].message.content. Проверь формат ответа API.',
-  );
+  throw new Error('В ответе нет choices[0].message.content. Проверь формат ответа API.');
 }
 
 await mkdir(new URL('../reports/', import.meta.url), {

@@ -7,10 +7,12 @@ Frontend не должен знать секрет API. Браузер обра�
 ## Claudexia API
 
 По открытой документации Claudexia (проверено 9 декабря 2026 года) доступны два совместимых интерфейса:
+
 - Anthropic Messages API: `POST /v1/messages`
 - OpenAI Chat Completions API: `POST /v1/chat/completions`
 
 Модели:
+
 - `GET https://api.claudexia.tech/v1/models` — список публичных model ID;
 - `GET https://api.claudexia.tech/v1/models/info` — подробные сведения, контекст и стоимость.
 
@@ -23,6 +25,7 @@ Quickstart: https://claudexia.tech/docs/quickstart
 ## Как выбираем модель
 
 Не зашиваем список навсегда:
+
 1. Получаем модели с API.
 2. Выбираем только Claude-модели.
 3. Сверяем ID и доступность с `models/info`.
@@ -45,6 +48,7 @@ Quickstart: https://claudexia.tech/docs/quickstart
 Claudexia — API-шлюз, а не локальный запуск Claude. FAQ провайдера указывает, что хранение и обучение зависят от поставщика и получателей в цепочке; общей гарантии «ничего не сохраняется и не используется» нет.
 
 До проверки юридических условий не отправлять:
+
 - интервью с идентифицирующими данными;
 - персональные данные клиентов;
 - закрытые исходники и секреты;

@@ -25,9 +25,9 @@
 
 Никаких сборщиков, зависимостей, аккаунтов или API-ключей для интерфейса не нужно.
 
-~~~bash
+```bash
 python -m http.server 4173
-~~~
+```
 
 Открой http://localhost:4173.
 
@@ -51,6 +51,7 @@ python -m http.server 4173
 В корневом AGENTS.md описан общий стандарт работы для AI-агентов и разработчиков. В нём зафиксированы читаемость кода, архитектура, безопасность, тестирование и Git-процесс.
 
 Основные принципы:
+
 - Код пишем для человека, который будет его читать и менять.
 - Не превращаем Clean Code в набор механических правил.
 - Не дробим функции до бессмысленных фрагментов.
@@ -62,18 +63,19 @@ python -m http.server 4173
 
 Установи Node.js 22 или новее. Установи проектные инструменты один раз через npm install. Команды форматирования используют Prettier 3.6.2.
 
-~~~bash
+```bash
 npm install
 npm run format
 npm run format:check
 npm run check
-~~~
+```
 
 В IntelliJ IDEA / WebStorm файл форматируется сочетанием Ctrl+Alt+L. Проектный .editorconfig задаёт отступы и окончания строк, а .prettierrc.json — формат HTML, CSS, JavaScript и Markdown.
 
 ## Работа с ветками и релизами
 
 Используем облегчённый GitHub Flow без постоянных веток:
+
 - main всегда должна оставаться рабочей.
 - Для крупной функции создаём одну короткоживущую ветку вида feature/... или redesign/....
 - Открываем PR в main, проверяем CI и используем **Squash and merge**.
@@ -104,21 +106,21 @@ npm run check
 
 PowerShell:
 
-~~~powershell
+```powershell
 $env:CLAUDEXIA_API_KEY="НОВЫЙ_КЛЮЧ"
 node scripts/claude-review.mjs --list-models
 node scripts/claude-review.mjs --dry-run
 node scripts/claude-review.mjs
-~~~
+```
 
 Bash:
 
-~~~bash
+```bash
 export CLAUDEXIA_API_KEY="НОВЫЙ_КЛЮЧ"
 node scripts/claude-review.mjs --list-models
 node scripts/claude-review.mjs --dry-run
 node scripts/claude-review.mjs
-~~~
+```
 
 Можно задать CLAUDEXIA_MODEL, чтобы выбрать конкретный ID из доступного списка. Отчёт сохраняется в reports/claude-review.md и исключён из Git.
 
