@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Validate static app
+        run: |
+          test -f index.html
+          test -f assets/styles.css
+          test -f src/app.js
+          test -f src/data.js
+          node --check src/app.js
+          node --check src/data.js
