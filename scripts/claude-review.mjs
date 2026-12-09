@@ -49,17 +49,34 @@ function extractModelIds(payload) {
     .filter(Boolean);
 }
 
+const ALLOWED_MODEL_PATTERN = /(?:^|\\/)claude-opus-5-5(?:$|[-_.])/i;
+
+function isAllowedModel(modelId) {
+  return ALLOWED_MODEL_PATTERN.test(modelId);
+}
+
 function chooseModel(modelIds) {
-  if (PREFERRED_MODEL && modelIds.includes(PREFERRED_MODEL)) {
+  if (PREFERRED_MODEL) {
+    if (!isAllowedModel(PREFERRED_MODEL)) {
+      throw new Error(
+        'Разрешена только Claude Opus 5.5. Удали ввод модели или укажи точный ID Claude Opus 5.5 из каталога Claudexia.',
+      );
+    }
+
+    if (!modelIds.includes(PREFERRED_MODEL)) {
+      throw new Error(
+        'Указанная модель Claude Opus 5.5 отсутствует в текущем каталоге Claudexia.',
+      );
+    }
+
     return PREFERRED_MODEL;
   }
 
-  const claudeModels = modelIds.filter((modelId) => /claude/i.test(modelId));
+  const allowedModels = modelIds.filter(isAllowedModel);
 
   return (
-    claudeModels.find((modelId) => /opus/i.test(modelId)) ||
-    claudeModels.find((modelId) => /sonnet/i.test(modelId)) ||
-    claudeModels[0] ||
+    allowedModels.find((modelId) => modelId.toLowerCase() === 'claude-opus-5-5') ||
+    allowedModels[0] ||
     null
   );
 }
@@ -143,15 +160,15 @@ const [modelsPayload, modelInfoPayload] = await Promise.all([
 ]);
 
 const modelIds = extractModelIds(modelsPayload);
-const claudeModelIds = modelIds.filter((modelId) => /claude/i.test(modelId)).sort();
+const allowedModelIds = modelIds.filter(isAllowedModel).sort();
 
 if (args.has('--list-models')) {
-  console.log('Доступные Claude-модели:');
+  console.log('Доступные модели (только Claude Opus 5.5):');
 
-  if (claudeModelIds.length === 0) {
-    console.log('Claude-модели не найдены.');
+  if (allowedModelIds.length === 0) {
+    console.log('Claude Opus 5.5 не найдена. Другие версии намеренно не используются.');
   } else {
-    console.log(claudeModelIds.map((modelId) => '- ' + modelId).join('\n'));
+    console.log(allowedModelIds.map((modelId) => '- ' + modelId).join('\n'));
   }
 
   console.log('\nИнформация о моделях и тарифах:');
@@ -162,7 +179,7 @@ if (args.has('--list-models')) {
 const modelId = chooseModel(modelIds);
 
 if (!modelId) {
-  console.error('Не нашёл доступную Claude-модель в ответе /models.');
+  console.error('Не нашёл Claude Opus 5.5 в каталоге Claudexia. Другие модели использовать запрещено.');
   process.exit(1);
 }
 
@@ -244,7 +261,7 @@ const report = [
   '',
   '- Дата: ' + new Date().toISOString(),
   '- Модель: ' + modelId,
-  '- Найдено Claude-моделей: ' + claudeModelIds.length,
+  '- Доступных Claude Opus 5.5 ID: ' + allowedModelIds.length,
   '',
   answer,
   '',
