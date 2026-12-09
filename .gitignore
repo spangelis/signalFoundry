@@ -1,5 +1,7 @@
-# Local secrets and AI-generated reports
+node_modules/
+dist/
 .env
 .env.*
 !.env.example
 reports/
+.DS_Store

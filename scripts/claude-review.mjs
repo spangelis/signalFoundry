@@ -124,9 +124,11 @@ async function loadProjectContext() {
     'docs/ai-providers.md',
     'docs/claude-review-prompt.md',
     'index.html',
-    'assets/styles.css',
-    'src/app.js',
-    'src/data.js',
+    'vite.config.js',
+    'src/main.jsx',
+    'src/App.jsx',
+    'src/demo-data.js',
+    'src/styles.css',
   ];
 
   const sections = [];
