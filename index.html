@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="Signal Foundry — evidence-first studio for discovering and validating business opportunities.">
+  <title>Signal Foundry — Opportunity Intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c6cff'/%3E%3Cpath d='M15 42 27 18l9 18 6-12 8 18' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Signal Foundry home">
+        <span class="brand-mark">SF</span>
+        <span><strong>signal<span>foundry</span></strong><small>OPPORTUNITY INTELLIGENCE</small></span>
+      </a>
+      <div class="workspace-switch"><span class="workspace-avatar">S</span><span><b>Solo Foundry</b><small>Personal workspace</small></span><span class="chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#overview" data-route="overview" class="active"><span>◫</span> Обзор</a>
+        <a href="#signals" data-route="signals"><span>⌁</span> Сигналы <i id="signal-count">12</i></a>
+        <a href="#opportunities" data-route="opportunities"><span>✳</span> Возможности</a>
+        <a href="#experiments" data-route="experiments"><span>▦</span> Эксперименты</a>
+        <a href="#projects" data-route="projects"><span>◇</span> Проекты</a>
+      </nav>
+      <div class="nav-label">INTELLIGENCE</div>
+      <nav class="main-nav">
+        <a href="#radar" data-route="radar"><span>◎</span> Радар рынков</a>
+        <a href="#agents" data-route="agents"><span>⌘</span> Команда агентов</a>
+        <a href="#sources" data-route="sources"><span>≋</span> Источники</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="budget-card"><div class="budget-title"><span class="pulse-dot"></span> Режим экономии</div><strong>€0.00 <small>/ month</small></strong><div class="budget-track"><span></span></div><p>Локальные данные · Без платных API</p></div>
+      <a class="sidebar-bottom" href="#settings"><span>⚙</span> Настройки <span class="version">v0.1.0</span></a>
+      <div class="user-row"><div class="user-avatar">MS</div><span><b>Founder</b><small>Administrator</small></span><span class="dots">···</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Solo Foundry</span><b>/</b><strong id="breadcrumb-current">Обзор</strong></div>
+        <div class="top-actions"><span class="demo-pill"><span></span> DEMO DATA</span><button class="icon-btn" title="Поиск" id="search-focus">⌕</button><button class="icon-btn" title="Уведомления">♧</button><div class="top-avatar">MS</div></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="page-heading"><div><div class="eyebrow">WEDNESDAY, DECEMBER 09, 2026 <span class="live-dot"></span> LOCAL WORKSPACE</div><h1>Панель управления</h1><p class="subtitle">Находим возможности. Проверяем гипотезы. Строим активы.</p></div><button class="primary-btn" id="new-opportunity">＋ Новая возможность</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-head"><span>Отслеживаемые сигналы</span><span class="stat-icon violet">⌁</span></div><div class="stat-value" id="stat-signals">12</div><div class="stat-foot"><span class="neutral-chip">DEMO</span><span>из 3 категорий</span></div></article>
+          <article class="stat-card"><div class="stat-head"><span>Активные возможности</span><span class="stat-icon blue">✳</span></div><div class="stat-value" id="stat-opportunities">4</div><div class="stat-foot"><span class="positive-chip">+2</span><span>за эту неделю · пример</span></div></article>
+          <article class="stat-card"><div class="stat-head"><span>Идущие эксперименты</span><span class="stat-icon amber">◷</span></div><div class="stat-value" id="stat-experiments">3</div><div class="stat-foot"><span class="neutral-chip">2 planned</span><span>1 running</span></div></article>
+          <article class="stat-card"><div class="stat-head"><span>Подтверждённая выручка</span><span class="stat-icon green">↗</span></div><div class="stat-value">€0<span class="value-small">.00</span></div><div class="stat-foot"><span class="neutral-chip">NOT YET</span><span>считаем только факты</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel trend-panel">
+            <div class="panel-heading"><div><h2>Пульс возможностей</h2><p>Индекс внимания · демонстрационный набор</p></div><button class="subtle-btn" data-route-link="radar">Открыть радар ↗</button></div>
+            <div class="chart-legend"><span><i class="legend-dot violet-dot"></i> AI infrastructure</span><span><i class="legend-dot blue-dot"></i> SMB automation</span><span><i class="legend-dot amber-dot"></i> Indie games</span></div>
+            <div class="chart-wrap"><svg class="trend-chart" viewBox="0 0 720 230" role="img" aria-label="Demo trend lines"><defs><linearGradient id="areaV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8978ff" stop-opacity=".22"/><stop offset="1" stop-color="#8978ff" stop-opacity="0"/></linearGradient></defs><g class="grid-lines"><path d="M42 25H700M42 70H700M42 115H700M42 160H700M42 205H700"/></g><g class="axis-labels"><text x="7" y="29">100</text><text x="13" y="74">75</text><text x="13" y="119">50</text><text x="13" y="164">25</text><text x="22" y="209">0</text><text x="42" y="225">SEP</text><text x="172" y="225">OCT</text><text x="302" y="225">NOV</text><text x="432" y="225">DEC</text><text x="562" y="225">JAN</text><text x="680" y="225">FEB</text></g><path class="area-path" d="M42 163 C100 155 116 118 172 126 S245 102 302 112 S380 64 432 75 S500 48 562 59 S641 36 700 40 L700 205H42Z"/><path class="line violet-line" d="M42 163 C100 155 116 118 172 126 S245 102 302 112 S380 64 432 75 S500 48 562 59 S641 36 700 40"/><path class="line blue-line" d="M42 150 C100 145 120 152 172 138 S250 154 302 130 S375 140 432 121 S505 112 562 99 S640 105 700 86"/><path class="line amber-line" d="M42 183 C100 176 120 181 172 169 S245 180 302 166 S376 171 432 151 S507 166 562 145 S640 150 700 131"/></svg></div>
+            <div class="chart-note"><span class="note-icon">ⓘ</span> Индекс не является финансовым прогнозом. В реальной версии строится по временным рядам конкретных источников, а не генерируется моделью.</div>
+          </article>
+          <article class="panel focus-panel"><div class="panel-heading"><div><h2>Фокус недели</h2><p>Приоритеты основателя</p></div><span class="focus-mark">✦</span></div><div class="focus-item"><span class="focus-number">01</span><div><b>Validate pain, not features</b><p>Провести 5 интервью с владельцами SMB</p><small>PRODUCT DISCOVERY</small></div></div><div class="focus-item"><span class="focus-number">02</span><div><b>Watch AI cost control</b><p>Проверить спрос на контроль расходов LLM</p><small>MARKET RADAR</small></div></div><div class="focus-item"><span class="focus-number">03</span><div><b>Ship one tiny tool</b><p>Один сценарий, один пользователь, одна метрика</p><small>BUILD & LAUNCH</small></div></div><button class="full-btn" data-route-link="experiments">Перейти к экспериментам ↗</button></article>
+        </div>
+
+        <div class="lower-grid"><article class="panel"><div class="panel-heading"><div><h2>Свежие возможности</h2><p>Отсортированы по потенциалу и доступности проверки</p></div><button class="text-btn" data-route-link="opportunities">Все возможности ↗</button></div><div id="recent-opportunities" class="opportunity-list"></div></article><article class="panel activity-panel"><div class="panel-heading"><div><h2>Журнал активности</h2><p>Последние события workspace</p></div></div><div class="activity-list"><div class="activity"><span class="activity-icon violet">✳</span><div><b>Opportunity workspace initialized</b><p>Создана стартовая структура анализа</p><small>09 DEC · SYSTEM</small></div></div><div class="activity"><span class="activity-icon blue">⌁</span><div><b>Signal sources mapped</b><p>Hacker News, GitHub, RSS — план интеграции</p><small>09 DEC · RESEARCH</small></div></div><div class="activity"><span class="activity-icon green">✓</span><div><b>Evidence-first policy enabled</b><p>Отделяем сигнал от доказательства и гипотезы</p><small>09 DEC · GOVERNANCE</small></div></div></div></article></div>
+        <div class="footer-note">SIGNAL FOUNDRY <span>·</span> Evidence over hype. Experiments over opinions. Revenue over vanity metrics.</div>
+      </section>
+
+      <section class="page" id="page-signals"><div class="page-heading"><div><div class="eyebrow">RADAR / RAW INPUT</div><h1>Сигналы</h1><p class="subtitle">Наблюдения из рынка, сообществ и открытых данных. Сначала факт, потом интерпретация.</p></div><button class="secondary-btn" id="refresh-signals">↻ Обновить демо</button></div><div class="toolbar"><input id="signal-search" class="search-input" placeholder="Поиск по сигналам…"><select id="signal-region"><option value="all">Все регионы</option><option>Россия</option><option>Global</option><option>США</option></select><select id="signal-category"><option value="all">Все категории</option><option>AI / DevTools</option><option>B2B / SMB</option><option>Games</option></select></div><div id="signals-list" class="signal-grid"></div></section>
+
+      <section class="page" id="page-opportunities"><div class="page-heading"><div><div class="eyebrow">PORTFOLIO / HYPOTHESES</div><h1>Возможности</h1><p class="subtitle">Гипотезы о том, где есть проблема, покупатель и денежный поток.</p></div><button class="primary-btn" id="new-opportunity-2">＋ Добавить гипотезу</button></div><div class="toolbar"><input id="opportunity-search" class="search-input" placeholder="Поиск возможностей…"><select id="opportunity-region"><option value="all">Все регионы</option><option>Россия</option><option>Global</option></select><select id="opportunity-status"><option value="all">Все статусы</option><option value="discovery">Discovery</option><option value="validation">Validation</option><option value="building">Building</option><option value="parked">Parked</option></select></div><div id="opportunities-list" class="opportunity-grid"></div></section>
+
+      <section class="page" id="page-experiments"><div class="page-heading"><div><div class="eyebrow">VALIDATION / LEARNING LOOP</div><h1>Эксперименты</h1><p class="subtitle">Каждый эксперимент должен проверять одну рискованную гипотезу и иметь критерий решения.</p></div><button class="primary-btn" id="new-experiment">＋ Новый эксперимент</button></div><div id="experiment-board" class="kanban"></div></section>
+
+      <section class="page" id="page-projects"><div class="page-heading"><div><div class="eyebrow">VENTURE STUDIO / DELIVERY</div><h1>Проекты</h1><p class="subtitle">Отобранные возможности, которые прошли проверку и получили право на разработку.</p></div></div><div class="empty-state"><div class="empty-symbol">◇</div><h3>Пока ни одного запущенного проекта</h3><p>Это нормально. Не превращаем каждую интересную новость в репозиторий. Сначала доказательства, затем MVP.</p><button class="secondary-btn" data-route-link="opportunities">Посмотреть возможности</button></div></section>
+
+      <section class="page" id="page-radar"><div class="page-heading"><div><div class="eyebrow">MARKET INTELLIGENCE / MULTI-REGION</div><h1>Радар рынков</h1><p class="subtitle">Где растёт внимание, кто платит, что меняется и какие сигналы пока не стоит переоценивать.</p></div></div><div class="region-grid"><article class="region-card"><span class="region-flag">🇷🇺</span><h3>Россия / СНГ</h3><p>Автоматизация SMB, импортозамещение, документооборот, локальные AI-инструменты.</p><span class="region-tag">PRIMARY BEACHHEAD</span></article><article class="region-card"><span class="region-flag">🌍</span><h3>Global</h3><p>AI infrastructure, developer tooling, vertical SaaS, workflow automation.</p><span class="region-tag">IDEA DISCOVERY</span></article><article class="region-card"><span class="region-flag">🇺🇸</span><h3>США</h3><p>Indie hacking, creator economy, micro-SaaS, новые модели дистрибуции.</p><span class="region-tag">EARLY SIGNALS</span></article><article class="region-card"><span class="region-flag">🇪🇺</span><h3>Европа</h3><p>Privacy-first software, compliance automation, локальные отраслевые решения.</p><span class="region-tag">REGULATORY RADAR</span></article></div><article class="panel radar-principle"><h2>Не путать популярность с рынком</h2><p>Рост поискового интереса ≠ готовность платить. Вирусность ≠ удержание. Количество звёзд GitHub ≠ коммерческий спрос. Для каждой темы отдельно храним signal strength, evidence quality и buyer urgency.</p></article></section>
+
+      <section class="page" id="page-agents"><div class="page-heading"><div><div class="eyebrow">ORCHESTRATION / HUMAN-IN-THE-LOOP</div><h1>Команда агентов</h1><p class="subtitle">Ролевые режимы анализа, а не девять постоянно работающих и дорогих ботов.</p></div><span class="neutral-chip">MODEL AGNOSTIC</span></div><div class="agent-grid" id="agent-grid"></div><article class="panel agent-policy"><h2>Принцип работы</h2><p>Один аналитический проход → один независимый Red Team проход → решение основателя. Каждый вывод обязан содержать источники, дату факта, допущения, уровень уверенности и следующий эксперимент. Агентам запрещено выдавать выдуманные цифры за рыночные данные.</p></article></section>
+
+      <section class="page" id="page-sources"><div class="page-heading"><div><div class="eyebrow">CONNECTORS / PROVENANCE</div><h1>Источники данных</h1><p class="subtitle">Адаптеры независимы от доменной логики. Сначала бесплатные и открытые источники.</p></div></div><div class="source-table" id="source-table"></div><article class="panel source-warning"><b>Правило качества данных</b><p>Каждое наблюдение хранит URL, первоисточник, дату публикации, дату события (если отличается), дату сбора, регион, категорию и метод получения. API-лимиты и условия использования важнее скорости парсинга.</p></article></section>
+
+      <section class="page" id="page-settings"><div class="page-heading"><div><div class="eyebrow">WORKSPACE / PREFERENCES</div><h1>Настройки</h1><p class="subtitle">Нулевой бюджет, приватность и управляемость.</p></div></div><article class="panel settings-panel"><h2>Хранение данных</h2><p>Эта демоверсия сохраняет созданные гипотезы и эксперименты в localStorage текущего браузера. Данные не синхронизируются между устройствами.</p><button class="danger-btn" id="reset-demo">Сбросить локальные данные</button></article><article class="panel settings-panel"><h2>Публикация</h2><p>GitHub Pages публикует статические файлы. Содержимое сайта может быть доступно публично даже при приватном исходном репозитории. Не храните здесь пароли, API-ключи, интервью с персональными данными или коммерчески чувствительные заметки.</p></article></section>
+    </main>
+  </div>
+
+  <dialog id="opportunity-dialog" class="modal"><form id="opportunity-form" method="dialog"><div class="modal-head"><div><div class="eyebrow">NEW HYPOTHESIS</div><h2>Новая возможность</h2></div><button class="icon-btn" type="button" data-close="opportunity-dialog">✕</button></div><label>Название<input name="title" required maxlength="90" placeholder="Например, мониторинг расходов LLM для агентств"></label><label>Проблема / гипотеза<textarea name="problem" required rows="3" placeholder="Какую дорогую или регулярную проблему решаем?"></textarea></label><div class="form-row"><label>Регион<select name="region"><option>Россия</option><option>Global</option><option>США</option><option>Европа</option></select></label><label>Категория<select name="category"><option>B2B / SMB</option><option>AI / DevTools</option><option>Games</option><option>Creator tools</option><option>Other</option></select></label></div><div class="form-actions"><button class="secondary-btn" type="button" data-close="opportunity-dialog">Отмена</button><button class="primary-btn" type="submit">Создать гипотезу</button></div></form></dialog>
+
+  <dialog id="experiment-dialog" class="modal"><form id="experiment-form" method="dialog"><div class="modal-head"><div><div class="eyebrow">VALIDATION PLAN</div><h2>Новый эксперимент</h2></div><button class="icon-btn" type="button" data-close="experiment-dialog">✕</button></div><label>Название<input name="title" required maxlength="90" placeholder="Например, 5 интервью с владельцами агентств"></label><label>Что проверяем?<textarea name="hypothesis" required rows="3" placeholder="Если проблема реальна, то..."></textarea></label><label>Критерий успеха<input name="success" required placeholder="3 из 5 готовы к платному пилоту"></label><label>Связанная возможность<select name="opportunity" id="experiment-opportunity"></select></label><div class="form-actions"><button class="secondary-btn" type="button" data-close="experiment-dialog">Отмена</button><button class="primary-btn" type="submit">Создать эксперимент</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
